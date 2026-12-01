@@ -114,10 +114,10 @@ The layer is built from the same parts for every background:
 | Layer         | Implementation                                                                                                                                                                                |
 | ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 🌑 Base       | The appearance's base gradient, mixed with the first and third orb colour for the named backgrounds                                                                                           |
-| 🌌 Orbs       | Five large radial-gradient orbs. Still by default; with **Full** effects they blend with `screen` in dark mode and drift on 38-50 s loops                                                     |
+| 🌌 Orbs       | Five large radial-gradient orbs that blend with `screen` in dark mode and drift on 38-50 s loops                                                                                              |
 | 〰️ Flow lines | `src/shared/assets/waves.svg`: 30 smooth contour curves generated from layered sine waves, inverted to dark ink in light mode. Their crisp strokes make the refraction at glass edges visible |
 | ✨ Stars      | Eight tiny radial gradients tiled across the screen, white in dark mode and ink in light mode (Nebula only)                                                                                   |
-| 🎞️ Grain      | A tiny tiled `feTurbulence` noise blended with `overlay`, shown only with **Full** effects                                                                                                    |
+| 🎞️ Grain      | A tiny tiled `feTurbulence` noise blended with `overlay`                                                                                                                                      |
 
 The layer uses `contain: strict`. The orbs only animate `translate` and `scale`, and the animation stops completely when the user prefers reduced motion. **Plain** hides every moving part and is the lightest choice for slow computers.
 
@@ -134,25 +134,17 @@ Tinted glass only swaps the `--glass-tint*` tokens, so blur, refraction and ligh
 
 ## ⚡ Effects and performance
 
-Every glass surface uses `backdrop-filter`, and a browser has to recompute it whenever the pixels behind it change. An animated backdrop changes them on every frame, so all the glass on screen is re-blurred sixty times a second even when nothing moves in the interface. That is fast on Apple GPUs, but a common source of stutter on Windows and integrated graphics. The **Effects** setting chooses how much of that work the app asks for:
-
-| Level      | Orbs     | Blend modes and grain | Refraction (Chromium) | Pointer light | Glass                                                       |
-| ---------- | -------- | --------------------- | --------------------- | ------------- | ----------------------------------------------------------- |
-| ✨ Full    | Drifting | Yes                   | Yes                   | Yes           | Blur of 8, 14 and 26 px, a masked rim and a sheen           |
-| 🍃 Reduced | Still    | No                    | No                    | No            | A denser tint without blur, a one-pixel ring, short shadows |
-
-**Auto** resolves to Full on Apple devices (Mac, iPhone, iPad) and to Reduced everywhere else, the same rule as in the weather and FACEIT stats apps. The resolved level is written to `<html data-effects>` for the styles and to a tiny external store in `shared/lib/effects.ts` that `useRefraction()` and `usePointerLight()` subscribe to.
+Every glass surface uses `backdrop-filter`, and a browser has to recompute it whenever the pixels behind it change. An animated backdrop changes them on every frame, so all the glass on screen is re-blurred sixty times a second even when nothing moves in the interface. The app always shows the full effects on every device: drifting orbs with blend modes and grain, refraction in Chromium, the pointer light and glass with a blur of 8, 14 and 26 px, a masked rim and a sheen. There is no lighter level to pick; the system preferences still win, so reduced motion stops the orbs and reduced transparency swaps the blur for a solid tint.
 
 Other changes that keep the frame budget:
 
 - 🧱 **One blur per section**: rows are plain content on a grouped panel, so a list of 60 tasks costs two backdrop filters instead of sixty.
-- 🪟 **No blur in Reduced**: every glass surface, bar, popover and dialog backdrop uses a denser tint instead of `backdrop-filter`, the masked rim becomes a one-pixel ring inside `--glass-edge`, and shadows get short. The `reduced-dark` and `reduced-light` token sets in `shared/styles/_tokens.scss` and the `glass` mixin do all of it, so components need no rules of their own.
 - 🪞 **Off-screen rows are skipped**: rows use `content-visibility: auto`, so the browser lays out and paints only the ones near the viewport.
 - 🖱️ **One pointer update per frame**: the pointer light is batched with `requestAnimationFrame` instead of running on every mouse event.
 - 💤 **Lazy content**: menus and pickers render their content only while open, and translations other than English load on demand.
 - ⏱️ **One timer**: every component that needs the current day shares a single minute timer.
 
-Measured in headless Chrome without a GPU, with the CPU slowed down four times and a Windows user agent. With 150 tasks, dropping the blur and the masks from Reduced cut rasterizing while scrolling from about 890 to 70 ms per second and the layers from 16 to 12; Full needs 990 ms of compositor work per second where Reduced needs 140. With 2000 tasks, before and after the rendering optimizations:
+Measured in headless Chrome without a GPU, with the CPU slowed down four times. With 2000 tasks, before and after the rendering optimizations:
 
 | Scenario (2000 tasks)        | Before     | After     |
 | ---------------------------- | ---------- | --------- |
@@ -192,7 +184,7 @@ Thin glass keeps the refraction readable, content glass keeps text legible over 
 
 ## 🔍 Refraction
 
-With **Full** effects, `shared/lib/refraction.ts` and the `useRefraction()` hook bend the backdrop near the edges of a surface, like light passing through the rounded rim of a glass lens.
+In Chromium, `shared/lib/refraction.ts` and the `useRefraction()` hook bend the backdrop near the edges of a surface, like light passing through the rounded rim of a glass lens.
 
 1. The hook measures the element with a `ResizeObserver` and reads its corner radius.
 2. `displacementAt()` computes, for every pixel, the signed distance to the rounded rectangle and the surface normal. Within the bezel (the outer 16-22 px) the displacement grows quadratically toward the edge and points inward.

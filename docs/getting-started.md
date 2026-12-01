@@ -112,13 +112,13 @@ tasks/
 │   │   ├── stats/                   Activity, streak and project progress; the overview card
 │   │   ├── commands/                Shared task commands; the ⋯ menu and the ⌘K palette
 │   │   ├── search/                  Search field
-│   │   ├── settings/                Appearance, accent, background, glass, language and effects; the settings dialog
+│   │   ├── settings/                Appearance, accent, background, glass and language; the settings dialog
 │   │   ├── i18n/                    Messages in ten languages, the lazy catalog, names, flags, Intl tags, week starts and the translator
 │   │   └── notifications/           Toast state, the Toaster and the offline badge
 │   ├── shared/
 │   │   ├── ui/                      Icon, IconButton, Checkbox, Popover, Dialog, ContextMenu, Calendar, SwatchPicker, SegmentedControl, ProgressBar, EmptyState, Brand
-│   │   ├── hooks/                   Refraction, effects level, shortcuts, media queries, scroll position, online status, app badge, today, pointer light
-│   │   ├── lib/                     Dates and calendars, keyboard, fuzzy search, storage, motion, refraction, effects, haptics, confetti, Trusted Types, site details
+│   │   ├── hooks/                   Refraction, shortcuts, media queries, scroll position, online status, app badge, today, pointer light
+│   │   ├── lib/                     Dates and calendars, keyboard, fuzzy search, storage, motion, refraction, haptics, confetti, Trusted Types, site details
 │   │   ├── styles/                  Design tokens, accent and background palettes, glass and menu mixins, global styles
 │   │   └── assets/                  Flow-lines artwork used by the backdrop
 │   ├── test/                        Test setup, polyfills, factories and render helpers

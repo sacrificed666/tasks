@@ -13,7 +13,7 @@
 }
 
 .bar {
-  @include glass(var(--radius-xl), $content: true);
+  @include glass(var(--radius-xl));
 
   display: flex;
   flex-wrap: wrap;

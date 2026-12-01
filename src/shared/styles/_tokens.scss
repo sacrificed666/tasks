@@ -87,7 +87,6 @@
 
   --backdrop-base: linear-gradient(165deg, #f5f8fd 0%, #e6ecf6 55%, #edf0f9 100%);
   --orb-opacity: 0.42;
-  --orb-opacity-rich: 0.42;
   --orb-blend: normal;
   --waves-filter: invert(1);
   --waves-opacity: 0.45;
@@ -192,8 +191,7 @@
   --orb-4: var(--accent-orb-4);
   --orb-5: var(--accent-orb-5);
   --star-color: rgb(255 255 255 / 85%);
-  --orb-opacity: 0.56;
-  --orb-opacity-rich: 0.46;
+  --orb-opacity: 0.46;
   --orb-blend: screen;
   --waves-filter: none;
   --waves-opacity: 0.8;
@@ -268,22 +266,7 @@
   --glass-tint-bar: rgb(12 16 30 / 72%);
 }
 
-// Denser glass without blur in the dark appearance
-@mixin reduced-dark {
-  --glass-tint: rgb(26 30 50 / 78%);
-  --glass-tint-hover: rgb(34 38 62 / 84%);
-  --glass-tint-pressed: rgb(42 46 72 / 90%);
-  --glass-tint-strong: rgb(18 22 38 / 94%);
-  --glass-tint-overlay: rgb(18 22 38 / 94%);
-  --glass-tint-content: rgb(20 24 42 / 90%);
-  --glass-tint-bar: rgb(12 16 30 / 92%);
-  --glass-edge: inset 0 1px 0 rgb(255 255 255 / 8%), inset 0 0 0 1px rgb(255 255 255 / 9%);
-  --glass-shadow: 0 1px 3px rgb(0 0 0 / 30%);
-  --glass-shadow-lifted: 0 8px 20px -8px rgb(0 0 0 / 60%);
-  --bar-shadow: 0 1px 0 rgb(255 255 255 / 6%);
-}
-
-// Denser glass without blur in the light appearance
+// Denser glass without blur, for paper
 @mixin reduced-light {
   --glass-tint: rgb(255 255 255 / 78%);
   --glass-tint-hover: rgb(255 255 255 / 86%);
@@ -337,23 +320,6 @@
 @media (prefers-color-scheme: light) {
   :root[data-glass="tinted"]:not([data-appearance="dark"]) {
     @include tinted-light;
-  }
-}
-
-// Reduced effects trade blur for denser tints and short shadows
-:root[data-effects="reduced"] {
-  @include reduced-dark;
-}
-
-// Reduced effects in a picked light appearance
-:root[data-effects="reduced"][data-appearance="light"] {
-  @include reduced-light;
-}
-
-// Reduced effects in a light system appearance
-@media (prefers-color-scheme: light) {
-  :root[data-effects="reduced"]:not([data-appearance="dark"]) {
-    @include reduced-light;
   }
 }
 
@@ -428,7 +394,6 @@
   :root,
   :root[data-appearance],
   :root[data-glass][data-appearance],
-  :root[data-effects][data-appearance],
   :root[data-glass]:not([data-appearance="dark"]) {
     @include light-tokens;
     @include light-accents;

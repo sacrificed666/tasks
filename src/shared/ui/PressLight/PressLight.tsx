@@ -40,7 +40,6 @@ const PressLight = () => {
     // Lights the pressed control from the point of the press, in a layer above it
     const onDown = (event: PointerEvent) => {
       if (event.button !== 0 || !(event.target instanceof Element)) return;
-      if (document.documentElement.dataset.effects === "reduced") return;
       const control = event.target.closest<HTMLElement>(PRESSABLE);
       if (!control || control.matches(":disabled, [aria-disabled='true']")) return;
       const box = control.getBoundingClientRect();

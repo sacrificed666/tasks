@@ -1,14 +1,10 @@
 import { useEffect } from "react";
 
-import { useEffectsLevel } from "./useEffectsLevel";
-
 // Glass panels catch a light under the pointer, once per frame
 export const usePointerLight = () => {
-  const level = useEffectsLevel();
-
-  // Only with a mouse and full effects
+  // Only with a mouse
   useEffect(() => {
-    if (level !== "full" || !globalThis.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    if (!globalThis.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
 
     let frame = 0;
     let latest: PointerEvent | null = null;
@@ -36,5 +32,5 @@ export const usePointerLight = () => {
       document.removeEventListener("pointermove", handlePointerMove);
       cancelAnimationFrame(frame);
     };
-  }, [level]);
+  }, []);
 };

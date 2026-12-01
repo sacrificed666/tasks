@@ -1,7 +1,7 @@
 @use "@/shared/styles/mixins" as *;
 
 .empty {
-  @include glass(var(--radius-xl), $content: true);
+  @include glass(var(--radius-xl));
   display: grid;
   justify-items: center;
   gap: 6px;
