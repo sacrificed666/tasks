@@ -43,6 +43,7 @@ describe("loadPersistedState", () => {
       JSON.stringify({
         list: "project:work",
         sort: "dueDate",
+        show: "notes",
         showCompleted: false,
         appearance: "light",
         accent: "forest",
@@ -59,6 +60,7 @@ describe("loadPersistedState", () => {
       list: "project:work",
       query: "",
       sort: "dueDate",
+      show: "notes",
       showCompleted: false,
       detailsId: null,
       overlay: null,
@@ -134,6 +136,7 @@ describe("startPersistence", () => {
     expect(readJson(localStorage, STORAGE_KEYS.preferences)).toEqual({
       list: "important",
       sort: "newest",
+      show: "all",
       showCompleted: true,
       appearance: "dark",
       accent: "violet",

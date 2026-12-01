@@ -68,7 +68,7 @@ const Overview = () => {
       <p className={styles.caption}>{t("overview.completed", { done: counts.completed, total: counts.total })}</p>
       <ul className={styles.stats}>
         {stats.map((stat) => (
-          <li key={stat.tone} className={styles.stat} data-tone={stat.tone}>
+          <li key={stat.tone} className={styles.stat} data-tone={stat.tone} data-empty={stat.value === 0 || undefined}>
             <Icon name={stat.icon} filled={stat.icon === "star"} className={styles.statIcon} />
             <span className={styles.value}>{stat.value}</span>
             <span className={styles.label}>{stat.label}</span>

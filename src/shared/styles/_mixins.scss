@@ -44,17 +44,35 @@ $breakpoints: (
     pointer-events: none;
   }
 
+  // The rim, which takes the accent while the pointer is over the glass
   &::before {
     padding: 1px;
-    background: var(--glass-rim);
+    background:
+      linear-gradient(
+        135deg,
+        color-mix(in srgb, var(--color-accent) calc(55% * var(--rim-tone)), transparent),
+        color-mix(in srgb, var(--color-accent) calc(20% * var(--rim-tone)), transparent) 55%,
+        color-mix(in srgb, var(--color-accent) calc(45% * var(--rim-tone)), transparent)
+      ),
+      var(--glass-rim);
     mask:
       linear-gradient(#000 0 0) content-box,
       linear-gradient(#000 0 0);
     mask-composite: exclude;
+    transition: --rim-tone var(--duration-base) var(--ease-out);
   }
 
+  // The sheen and the accent's light in the top corner
   &::after {
-    background: var(--glass-sheen);
+    background:
+      radial-gradient(70% 90% at 100% 0%, color-mix(in srgb, var(--color-accent) 14%, transparent), transparent 68%),
+      var(--glass-sheen);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      --rim-tone: 1;
+    }
   }
 
   // Full effects add a light that follows the pointer
@@ -65,6 +83,7 @@ $breakpoints: (
         rgb(255 255 255 / var(--light-strength)),
         transparent 72%
       ),
+      radial-gradient(70% 90% at 100% 0%, color-mix(in srgb, var(--color-accent) 14%, transparent), transparent 68%),
       var(--glass-sheen);
     transition: --light-strength var(--duration-slow) var(--ease-out);
   }
@@ -88,6 +107,14 @@ $breakpoints: (
   @media (forced-colors: active) {
     border: 1px solid CanvasText;
   }
+}
+
+// What is chosen: a soft fill and a fine edge of the accent, its words in the accent
+@mixin chosen {
+  background-color: var(--color-accent-soft);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-accent) 38%, transparent);
+  color: var(--color-accent-bright);
+  font-weight: 600;
 }
 
 // Glass for bars that span the screen edge to edge
@@ -135,13 +162,13 @@ $breakpoints: (
   }
 }
 
-// A springy press for buttons
+// A calm press for buttons: they sink a little and come back
 @mixin pressable($scale: 0.96) {
   transition:
     background-color var(--duration-fast) var(--ease-out),
     color var(--duration-fast) var(--ease-out),
     opacity var(--duration-fast) var(--ease-out),
-    scale var(--duration-slow) var(--ease-bounce),
+    scale var(--duration-slow) var(--ease-out),
     --light-strength var(--duration-slow) var(--ease-out);
 
   &:active:not(:disabled) {
@@ -173,5 +200,18 @@ $breakpoints: (
 @mixin hide-in-print {
   @media print {
     display: none;
+  }
+}
+
+// On touch screens a small control reaches further than it shows, toward a finger's size
+@mixin touch-reach($block: 0.5rem, $inline: 0.25rem) {
+  @media (pointer: coarse) {
+    position: relative;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: (-$block) (-$inline);
+    }
   }
 }

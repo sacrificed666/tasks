@@ -2,7 +2,8 @@ import { createSelector } from "@reduxjs/toolkit";
 
 import type { RootState } from "@/app/store";
 import { isOverdue, matchesList, matchesView, type ListId } from "@/features/lists/model/lists";
-import { selectList, selectQuery, selectSort } from "@/features/lists/model/selectors";
+import { selectList, selectQuery, selectShow, selectSort } from "@/features/lists/model/selectors";
+import { showsTask } from "@/features/lists/model/show";
 import { sortTasks } from "@/features/lists/model/sort";
 
 import { createMatcher } from "./task";
@@ -69,10 +70,10 @@ export const selectListProgress = createSelector([selectTasks, selectList, selec
 // A given query, or the search text
 const selectQueryArgument = (state: RootState, _today: string, query?: string) => query ?? selectQuery(state);
 
-// Open and completed tasks of the view or search, sorted
+// Open and completed tasks of the shown kind in the view or search, sorted
 export const selectVisibleTasks = createSelector(
-  [selectTasks, selectList, selectQueryArgument, selectSort, selectToday],
-  (tasks, list, query, sort, today) => {
+  [selectTasks, selectList, selectQueryArgument, selectSort, selectToday, selectShow],
+  (tasks, list, query, sort, today, show) => {
     const searching = query.trim() !== "";
     const matches = createMatcher(query);
     const visible = tasks.filter((task) =>
@@ -81,7 +82,7 @@ export const selectVisibleTasks = createSelector(
           task.tags.some(matches) ||
           matches(task.notes) ||
           task.subtasks.some((subtask) => matches(subtask.title))
-        : matchesView(task, list, today),
+        : matchesView(task, list, today) && showsTask(task, show),
     );
     return {
       active: sortTasks(

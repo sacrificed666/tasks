@@ -15,7 +15,7 @@
     background-color var(--duration-base) var(--ease-out),
     border-color var(--duration-base) var(--ease-out),
     box-shadow var(--duration-base) var(--ease-out),
-    scale var(--duration-slow) var(--ease-bounce);
+    scale var(--duration-slow) var(--ease-out);
 
   &::before {
     content: "";
@@ -62,6 +62,12 @@
   inline-size: 20px;
   block-size: 20px;
   border-width: 1.5px;
+
+  // A finger needs at least 24 px, so on touch screens the small one grows to it
+  @media (pointer: coarse) {
+    inline-size: 24px;
+    block-size: 24px;
+  }
 
   &::before {
     inline-size: 11px;

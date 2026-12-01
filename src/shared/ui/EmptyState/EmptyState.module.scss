@@ -9,7 +9,7 @@
   text-align: center;
   transition:
     opacity var(--duration-base) var(--ease-out),
-    scale var(--duration-slow) var(--ease-spring);
+    scale var(--duration-slow) var(--ease-out);
 
   @starting-style {
     opacity: 0;
@@ -58,4 +58,20 @@
   font-size: 0.9375rem;
   color: var(--color-text-secondary);
   overflow-wrap: anywhere;
+}
+
+// The way forward: a quiet capsule in the accent under the hint
+.action {
+  margin-block-start: 10px;
+  padding: 9px 16px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-fill);
+  color: var(--color-accent-bright);
+  font-size: 0.875rem;
+  font-weight: 600;
+  @include pressable(0.96);
+
+  @include hover {
+    background-color: var(--hover-fill);
+  }
 }

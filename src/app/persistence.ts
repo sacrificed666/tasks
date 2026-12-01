@@ -1,6 +1,7 @@
 import { dataReplaced, type DataSnapshot } from "@/features/data/model/actions";
 import { parseData, serializeData } from "@/features/data/model/document";
 import { isViewId, projectIdOf, type ViewId } from "@/features/lists/model/lists";
+import { isShowFilter } from "@/features/lists/model/show";
 import { isSortMode } from "@/features/lists/model/sort";
 import { initialViewState, type ViewPreferences } from "@/features/lists/model/viewSlice";
 import { toastShown } from "@/features/notifications/model/toastSlice";
@@ -47,6 +48,7 @@ const loadPreferences = (storage: Storage, languages: readonly string[], data: D
     ...readSettings(preferences, languages),
     list: readListPreference(preferences, data),
     sort: isSortMode(preferences.sort) ? preferences.sort : initialViewState.sort,
+    show: isShowFilter(preferences.show) ? preferences.show : initialViewState.show,
     showCompleted:
       typeof preferences.showCompleted === "boolean" ? preferences.showCompleted : initialViewState.showCompleted,
   };
@@ -56,6 +58,7 @@ const loadPreferences = (storage: Storage, languages: readonly string[], data: D
 const selectPreferences = (state: RootState): Preferences => ({
   list: state.view.list,
   sort: state.view.sort,
+  show: state.view.show,
   showCompleted: state.view.showCompleted,
   ...state.settings,
 });
@@ -68,12 +71,12 @@ export const loadPersistedState = (
   if (!storage) return undefined;
 
   const data = loadData(storage);
-  const { list, sort, showCompleted, ...settings } = loadPreferences(storage, languages, data);
+  const { list, sort, show, showCompleted, ...settings } = loadPreferences(storage, languages, data);
 
   return {
     tasks: tasksAdapter.setAll(tasksAdapter.getInitialState(), data.tasks),
     projects: projectsAdapter.setAll(projectsAdapter.getInitialState(), data.projects),
-    view: { ...initialViewState, list, sort, showCompleted },
+    view: { ...initialViewState, list, sort, show, showCompleted },
     settings,
   };
 };

@@ -47,14 +47,14 @@
   transition: background-color var(--duration-fast) var(--ease-out);
 
   @include hover {
-    background-color: var(--color-fill);
+    background-color: var(--hover-fill);
     color: var(--color-text);
   }
 }
 
 .chevron {
   font-size: 1rem;
-  transition: rotate var(--duration-slow) var(--ease-spring);
+  transition: rotate var(--duration-slow) var(--ease-out);
 
   .toggle[aria-expanded="false"] & {
     rotate: -90deg;

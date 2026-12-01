@@ -72,6 +72,18 @@
   }
 }
 
+// A name the save asked for: the field edged in red and the reason under it
+.input[aria-invalid="true"] {
+  box-shadow: inset 0 0 0 1.5px var(--color-danger);
+}
+
+.error {
+  margin-block-start: -4px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-danger);
+}
+
 .hint {
   margin-block-start: -4px;
   font-size: 0.8125rem;
@@ -124,7 +136,7 @@
   background-color: var(--color-fill);
 
   @include hover {
-    background-color: var(--color-fill-strong);
+    background-color: var(--hover-fill);
   }
 }
 

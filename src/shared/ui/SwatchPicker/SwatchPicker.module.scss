@@ -45,7 +45,7 @@
     0 4px 12px -4px var(--swatch),
     inset 0 1px 0 rgb(255 255 255 / 35%);
   color: #ffffff;
-  transition: scale var(--duration-slow) var(--ease-bounce);
+  transition: scale var(--duration-slow) var(--ease-out);
 
   .swatch:hover & {
     scale: 1.08;

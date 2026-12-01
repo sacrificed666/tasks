@@ -41,13 +41,12 @@
   @include pressable(0.95);
 
   @include hover {
-    background-color: var(--color-fill-strong);
+    background-color: var(--hover-fill);
     color: var(--color-text);
   }
 
   &[aria-pressed="true"] {
-    background-color: var(--color-accent);
-    color: var(--color-on-accent);
+    @include chosen;
   }
 }
 

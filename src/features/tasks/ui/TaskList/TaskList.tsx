@@ -3,9 +3,9 @@ import { useDeferredValue } from "react";
 import { useAppDispatch, useAppSelector } from "@/app/hooks";
 import { groupActiveTasks, type TaskGroup } from "@/features/lists/model/groups";
 import { LIST_ICONS } from "@/features/lists/model/listIcons";
-import { selectList, selectQuery, selectShowCompleted, selectSort } from "@/features/lists/model/selectors";
+import { selectList, selectQuery, selectShow, selectShowCompleted, selectSort } from "@/features/lists/model/selectors";
 import { useViewInfo } from "@/features/lists/model/useViewInfo";
-import { completedVisibilityToggled } from "@/features/lists/model/viewSlice";
+import { completedVisibilityToggled, queryChanged, showChanged } from "@/features/lists/model/viewSlice";
 import { useMediaQuery } from "@/shared/hooks/useMediaQuery";
 import { useToday } from "@/shared/hooks/useToday";
 import { useI18n } from "@/shared/i18n/useI18n";
@@ -33,6 +33,7 @@ const TaskList = () => {
   const viewKey = query.trim() ? "search" : list;
   const sortable = useAppSelector(selectSort) === "manual";
   const showCompleted = useAppSelector(selectShowCompleted);
+  const show = useAppSelector(selectShow);
 
   const trimmedQuery = query.trim();
   const groups = groupActiveTasks(active, trimmedQuery ? "all" : list, today);
@@ -116,16 +117,25 @@ const TaskList = () => {
           icon="search"
           title={t("list.noResultsTitle")}
           description={t("list.noResultsDescription", { query: trimmedQuery })}
+          action={{ label: t("search.clear"), onClick: () => dispatch(queryChanged("")) }}
         />
       ) : null}
-      {isEmpty && view.kind === "list" ? (
+      {isEmpty && !trimmedQuery && show !== "all" ? (
+        <EmptyState
+          icon="sliders"
+          title={t("show.emptyTitle")}
+          description={t("show.emptyDescription", { kind: t(`show.${show}`).toLocaleLowerCase(intlLocale) })}
+          action={{ label: t("show.showAll"), onClick: () => dispatch(showChanged("all")) }}
+        />
+      ) : null}
+      {isEmpty && !trimmedQuery && show === "all" && view.kind === "list" ? (
         <EmptyState
           icon={LIST_ICONS[view.list]}
           title={t(`lists.${view.list}.emptyTitle`)}
           description={t(`lists.${view.list}.emptyDescription`)}
         />
       ) : null}
-      {isEmpty && view.kind === "project" ? (
+      {isEmpty && !trimmedQuery && show === "all" && view.kind === "project" ? (
         <EmptyState
           icon="folder"
           title={t("project.emptyTitle", { name: view.title })}

@@ -13,18 +13,17 @@
 }
 
 // No font inflation or tap highlight on phones
+// A tap acts at once: no double-tap zoom delay, and the press light marks it instead of grey
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
 }
 
-// Theme colours that fade when the appearance changes
+// Theme colours of the page
 body {
   min-block-size: 100svh;
-  transition:
-    background-color var(--duration-base) var(--ease-out),
-    color var(--duration-base) var(--ease-out);
   font-family: var(--font-sans);
   font-size: 1rem;
   line-height: 1.4;
@@ -32,6 +31,13 @@ body {
   background-color: var(--color-backdrop);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+// They fade when the appearance changes, not while the saved one is put on at the start
+:root[data-settled] body {
+  transition:
+    background-color var(--duration-base) var(--ease-out),
+    color var(--duration-base) var(--ease-out);
 }
 
 button,
@@ -146,4 +152,13 @@ svg {
     animation: none !important;
     transition: none !important;
   }
+}
+
+// Headings break into even lines, and paragraphs keep their last word company
+:where(h1, h2, h3, h4) {
+  text-wrap: balance;
+}
+
+:where(p, li, dd, figcaption, blockquote) {
+  text-wrap: pretty;
 }

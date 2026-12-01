@@ -39,7 +39,7 @@
     box-shadow var(--duration-fast) var(--ease-out);
 
   @include hover {
-    background-color: var(--color-fill);
+    background-color: var(--hover-fill);
   }
 
   &:focus-visible {
@@ -80,14 +80,19 @@
   }
 
   @include hover {
-    background-color: var(--color-fill-strong);
+    background-color: var(--hover-fill);
     color: var(--color-text);
   }
 }
 
+// Marked important: the star keeps its own colour, the words a readable amber
 .toggleButton[aria-pressed="true"] {
   background-color: color-mix(in srgb, var(--color-star) 18%, transparent);
-  color: var(--color-star);
+  color: var(--color-warning);
+
+  svg {
+    color: var(--color-star);
+  }
 }
 
 .notes {
@@ -177,7 +182,7 @@
   }
 
   @include hover {
-    background-color: var(--color-fill-strong);
+    background-color: var(--hover-fill);
   }
 
   &[data-tone="danger"] {
