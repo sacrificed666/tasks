@@ -41,7 +41,7 @@ describe("App shell", () => {
     expect(within(banner).getByRole("navigation", { name: "Projects" })).toBeInTheDocument();
     const footer = screen.getByRole("contentinfo");
     expect(within(footer).getByRole("link", { name: /^Source code/ })).toBeInTheDocument();
-    expect(within(footer).getByRole("link", { name: /^v1\.0\.0/ })).toHaveAttribute(
+    expect(within(footer).getByRole("link", { name: /^v1\.1\.0/ })).toHaveAttribute(
       "href",
       "https://github.com/sacrificed666/tasks/blob/main/CHANGELOG.md",
     );
@@ -164,7 +164,7 @@ describe("Layout", () => {
   it("shows the version once, in the footer", () => {
     renderApp();
     expect(screen.getAllByText(/^v\d+\.\d+\.\d+$/u)).toHaveLength(1);
-    expect(within(screen.getByRole("contentinfo")).getByText("v1.0.0")).toBeInTheDocument();
+    expect(within(screen.getByRole("contentinfo")).getByText("v1.1.0")).toBeInTheDocument();
   });
 
   it("filters by tag from the sidebar", async () => {

@@ -1,6 +1,6 @@
 {
   "name": "tasks",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "A private, offline-first task planner built with React, Redux Toolkit and Vite.",
   "homepage": "https://tasks.sacrificed.me",

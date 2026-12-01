@@ -4,6 +4,8 @@ All notable changes to Tasks are documented here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-01
+
 ### Changed
 
 - 🧭 Empty states offer a way forward (NN/g): a search that found nothing offers **Clear search**, and a list that is empty only because of the kind shown says so and offers **Show all tasks**.
@@ -32,6 +34,7 @@ All notable changes to Tasks are documented here. The format follows [Keep a Cha
 
 - ♿ The list and project counters and the palette's shortcut are named the way they read, such as "Today 3" and "Command palette ⌘K", so voice control finds them by what is on screen.
 - 🎨 Overdue dates, accent words such as "Tomorrow" and the words of a task marked important reach a 4.5:1 contrast on their chips in both appearances, also on a selected row behind an open task.
+- 🌗 The saved appearance is on from the first frame: the page no longer fades in from the system one, which left the sort menu's words dark on the dark theme for a moment on slow devices.
 
 ## [1.0.0] - 2026-10-15
 
@@ -59,5 +62,6 @@ The first release.
 - 🪝 Git hooks and CI checks for formatting, one-line comments, em and en dashes, Conventional Commits and pull request titles.
 - 🛠️ A Makefile with a coloured, grouped `make help`: setup that creates `.env` from `.env.example`, the dev server, checks, end-to-end tests, every Docker environment and a sync of the files the three apps share.
 
-[Unreleased]: https://github.com/sacrificed666/tasks/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/sacrificed666/tasks/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/sacrificed666/tasks/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/sacrificed666/tasks/releases/tag/v1.0.0
