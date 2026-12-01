@@ -19,19 +19,25 @@
   @include hide-in-print;
 }
 
+// While the bar is on screen, focus and jumps stop clear of it
+:global(html):has(.bar) {
+  scroll-padding-block-end: calc(max(env(safe-area-inset-bottom), 12px) + 88px);
+}
+
 .indicator {
   @include glass(var(--radius-full), var(--glass-tint-pressed));
   position: absolute;
   inset-block: var(--inset);
-  left: calc(var(--inset) + var(--index) * var(--segment));
-  right: calc(var(--inset) + (var(--count) - var(--index) - 1) * var(--segment));
+  inset-inline-start: var(--inset);
+  inline-size: var(--segment);
   z-index: 0;
   box-shadow:
     0 4px 14px -6px var(--color-shade),
     var(--glass-edge);
+  // It slides by its own width, so the move never touches the layout
+  translate: calc(var(--index) * 100%) 0;
   transition:
-    left var(--duration-slow) var(--ease-spring),
-    right var(--duration-slow) var(--ease-spring),
+    translate var(--duration-slow) var(--ease-out),
     opacity var(--duration-base) var(--ease-out);
 
   .bar[data-idle] & {

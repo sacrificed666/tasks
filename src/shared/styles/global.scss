@@ -13,10 +13,12 @@
 }
 
 // No font inflation or tap highlight on phones
+// A tap acts at once: no double-tap zoom delay, and the press light marks it instead of grey
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
 }
 
 // Theme colours that fade when the appearance changes
@@ -146,4 +148,13 @@ svg {
     animation: none !important;
     transition: none !important;
   }
+}
+
+// Headings break into even lines, and paragraphs keep their last word company
+:where(h1, h2, h3, h4) {
+  text-wrap: balance;
+}
+
+:where(p, li, dd, figcaption, blockquote) {
+  text-wrap: pretty;
 }

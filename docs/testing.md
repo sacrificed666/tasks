@@ -5,7 +5,7 @@
 | Tool                            | Role                                                                  |
 | ------------------------------- | --------------------------------------------------------------------- |
 | ⚡ Vitest 5                     | Test runner, configured in `vitest.config.ts`                         |
-| 🌐 jsdom 30                     | Browser-like environment                                              |
+| 🌐 jsdom 31                     | Browser-like environment                                              |
 | 🐙 Testing Library + user-event | Rendering components and simulating real interactions                 |
 | 🧩 jest-dom                     | Readable DOM assertions such as `toHaveFocus()`                       |
 | 📊 `@vitest/coverage-v8`        | Coverage reports and thresholds                                       |

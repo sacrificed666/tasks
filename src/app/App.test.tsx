@@ -48,8 +48,8 @@ describe("App shell", () => {
     expect(within(footer).queryByRole("link", { name: "Illia Movchko" })).not.toBeInTheDocument();
     expect(screen.getByRole("heading", { level: 1, name: "All tasks" })).toBeInTheDocument();
     expect(screen.getByRole("navigation", { name: "Lists" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Today (2)" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Important (1)" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Today 2" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Important 1" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /^Source code/ })).toHaveAttribute(
       "href",
       "https://github.com/sacrificed666/tasks",
@@ -116,12 +116,13 @@ describe("App shell", () => {
     const { user, store } = renderApp(plannedTasks);
 
     const panel = await openSettings(user);
-    await user.click(panel.getByRole("radio", { name: "Українська" }));
+    await user.click(panel.getByRole("button", { name: "Language English" }));
+    await user.click(await screen.findByRole("button", { name: "Українська" }));
 
     expect(store.getState().settings.locale).toBe("uk");
     expect(document.documentElement.lang).toBe("uk");
     expect(screen.getByRole("heading", { level: 1, name: "Усі завдання" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Сьогодні (2)" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Сьогодні 2" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /^Вихідний код/ })).toBeInTheDocument();
     expect(screen.getByRole("textbox", { name: "Нове завдання" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Завдання, головна сторінка" })).toHaveTextContent("Завдання");
@@ -150,10 +151,10 @@ describe("App shell", () => {
     const { user } = renderApp(plannedTasks);
 
     const tabs = screen.getByRole("navigation", { name: "Lists" });
-    expect(within(tabs).getByRole("button", { name: "All (4)" })).toHaveAttribute("aria-current", "page");
+    expect(within(tabs).getByRole("button", { name: "All 4" })).toHaveAttribute("aria-current", "page");
     expect(within(tabs).getByText("Planned")).toBeInTheDocument();
 
-    await user.click(within(tabs).getByRole("button", { name: "Starred (1)" }));
+    await user.click(within(tabs).getByRole("button", { name: "Starred 1" }));
     expect(screen.getByRole("heading", { level: 1, name: "Important" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Overview" })).toBeInTheDocument();
   });
@@ -174,7 +175,7 @@ describe("Layout", () => {
     ]);
 
     const tags = screen.getByRole("navigation", { name: "Tags" });
-    const work = within(tags).getByRole("button", { name: "Show tasks tagged #work (2)" });
+    const work = within(tags).getByRole("button", { name: "Show tasks tagged #work 2" });
     expect(work).toHaveTextContent("work 2");
 
     await user.click(work);
@@ -208,12 +209,13 @@ describe("Layout", () => {
     const { user, store } = renderApp(plannedTasks);
 
     const panel = await openSettings(user);
+    await user.click(panel.getByRole("button", { name: "Language English" }));
     expect(
-      panel.getAllByRole("radio", {
-        name: /English|Українська|Čeština|Deutsch|Español|Français|Italiano|Nederlands|Polski|Português/,
+      await screen.findAllByRole("button", {
+        name: /^(English|Українська|Čeština|Deutsch|Español|Français|Italiano|Nederlands|Polski|Português)$/u,
       }),
     ).toHaveLength(10);
-    await user.click(panel.getByRole("radio", { name: "Deutsch" }));
+    await user.click(screen.getByRole("button", { name: "Deutsch" }));
 
     expect(await screen.findByRole("heading", { level: 1, name: "Alle Aufgaben" })).toBeInTheDocument();
     expect(store.getState().settings.locale).toBe("de");
@@ -306,7 +308,7 @@ describe("Planning", () => {
   it("explains the overview and hides empty counters while there are no tasks", () => {
     renderApp([]);
     expect(screen.getByText("Add a few tasks to see your progress here.")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Today (0)" })).toHaveTextContent(/^Today$/);
+    expect(screen.getByRole("button", { name: "Today 0" })).toHaveTextContent(/^Today$/);
   });
 });
 
@@ -352,7 +354,7 @@ describe("Composer", () => {
     await user.type(screen.getByRole("textbox", { name: "New task" }), "Stretch{Enter}");
     expect(selectTasks(store.getState())[0]?.dueDate).toBe(todayKey());
 
-    await user.click(screen.getByRole("button", { name: "Important (0)" }));
+    await user.click(screen.getByRole("button", { name: "Important 0" }));
     expect(screen.getByRole("button", { name: "Important", pressed: true })).toBeInTheDocument();
   });
 
@@ -408,7 +410,7 @@ describe("Tasks", () => {
       "aria-pressed",
       "true",
     );
-    expect(screen.getByRole("button", { name: "Important (1)" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Important 1" })).toBeInTheDocument();
 
     const picker = await openPopover(user, screen.getByRole("button", { name: "Set due date for “Buy milk”" }));
     await user.click(picker.getByRole("button", { name: /Next week/ }));
@@ -616,8 +618,14 @@ describe("Projects", () => {
 
     await user.click(screen.getByRole("button", { name: "New project" }));
     const dialog = within(screen.getByRole("dialog", { name: "New project" }));
-    expect(dialog.getByRole("textbox", { name: "Name" })).toHaveFocus();
-    await user.type(dialog.getByRole("textbox", { name: "Name" }), "💡 Ideas");
+    const name = dialog.getByRole("textbox", { name: "Name" });
+    expect(name).toHaveFocus();
+    expect(dialog.queryByText("Name the project to save it.")).not.toBeInTheDocument();
+    await user.click(dialog.getByRole("button", { name: "Create" }));
+    expect(name).toHaveAttribute("aria-invalid", "true");
+    expect(name).toHaveAccessibleDescription(/^Name the project to save it\./u);
+    expect(name).toHaveFocus();
+    await user.type(name, "💡 Ideas");
     await user.click(dialog.getByRole("radio", { name: "Teal" }));
     await user.click(dialog.getByRole("button", { name: "Create" }));
 
@@ -632,7 +640,7 @@ describe("Projects", () => {
     expect(store.getState().projects.entities[project ?? ""]).toMatchObject({ name: "💡 Ideas", color: "teal" });
     expect(selectTasks(store.getState())[0]?.projectId).toBe(project);
     expect(
-      within(screen.getByRole("navigation", { name: "Projects" })).getByRole("button", { name: "Ideas (1)" }),
+      within(screen.getByRole("navigation", { name: "Projects" })).getByRole("button", { name: "Ideas 1" }),
     ).toHaveAttribute("aria-current", "page");
   });
 
@@ -724,8 +732,8 @@ describe("Projects", () => {
 
     await user.click(screen.getByRole("button", { name: "Lists" }));
     const sheet = within(screen.getByRole("dialog", { name: "Lists" }));
-    expect(sheet.getByRole("button", { name: "Completed (0)" })).toBeInTheDocument();
-    await user.click(sheet.getByRole("button", { name: "Work (1)" }));
+    expect(sheet.getByRole("button", { name: "Completed 0" })).toBeInTheDocument();
+    await user.click(sheet.getByRole("button", { name: "Work 1" }));
 
     expect(screen.queryByRole("dialog", { name: "Lists" })).not.toBeInTheDocument();
     expect(screen.getByRole("heading", { level: 1, name: "Work" })).toBeInTheDocument();

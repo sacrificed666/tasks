@@ -97,7 +97,8 @@
   transition: background-color var(--duration-fast) var(--ease-out);
 
   &[aria-selected="true"] {
-    background-color: var(--color-accent-soft);
+    @include chosen;
+    font-weight: inherit;
 
     .optionIcon {
       color: var(--color-accent-bright);

@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-import { option, runCommand } from "./helpers";
+import { runCommand } from "./helpers";
 
 test.describe("with a Ukrainian browser", () => {
   test.use({ locale: "uk-UA" });
@@ -31,7 +31,8 @@ test.describe("with a Czech browser", () => {
 test("switches the language in the settings and remembers it", async ({ page }) => {
   await page.goto("./");
   await runCommand(page, "Open settings");
-  await option(page, "Polski").click();
+  await page.getByRole("button", { name: "Language English" }).click();
+  await page.getByRole("button", { name: "Polski", exact: true }).click();
   await expect(page.locator("html")).toHaveAttribute("lang", "pl");
   await page.getByRole("dialog", { name: "Ustawienia" }).getByRole("button", { name: "Zamknij" }).click();
   await expect(page.getByRole("dialog", { name: "Ustawienia" })).toBeHidden();

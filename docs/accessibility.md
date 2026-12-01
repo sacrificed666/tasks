@@ -51,6 +51,16 @@ The app aims at **WCAG 2.2 AA** in all ten languages, in both appearances, on ph
 - 👆 Row actions have 40 px hit targets on touch screens, menus open with a long press instead of hover, and rows show no text selection callout.
 - 🔍 The layout reflows down to **320 px**, the width of a 1280 px window zoomed to 400 %, without horizontal scrolling (WCAG 1.4.10), even with the long Dutch and German labels.
 
+## 📐 Guidelines followed
+
+The interface is held to a few published guidelines beyond the automated checks:
+
+- ♿ [WCAG 2.2](https://www.w3.org/WAI/standards-guidelines/wcag/new-in-22/) AA: targets of at least 24 px (2.5.8), stretched toward a finger's 44 px on touch screens with an invisible `touch-reach` area; focus never hidden under a fixed or sticky bar (2.4.11), kept clear by `scroll-padding`.
+- 📝 Errors in forms as [NN/g](https://www.nngroup.com/articles/errors-forms-design-guidelines/) and [Baymard](https://baymard.com/blog/inline-form-validation) advise: nothing is called wrong before it could be finished, a save is never greyed out, and a refused save says what is missing next to the form and takes the focus to the field.
+- 🧭 The [Web Interface Guidelines](https://vercel.com/design/guidelines): `touch-action: manipulation`, text fields of at least 16 px on touch screens so iOS does not zoom, `translate="no"` on names, an ellipsis (…) in fields that wait for typing, typographic apostrophes, balanced headings, and motion on `transform`, `translate`, `opacity` or a clip rather than on layout.
+- 🎚️ The pills of segmented controls and the tab bar slide by `translate`.
+- 🧭 [NN/g empty states](https://www.nngroup.com/videos/empty-states-in-application-design-guidelines/): every empty list names why it is empty and a next step.
+
 ## ✅ How it is checked
 
 - 🤖 **axe-core** runs in the end-to-end tests on the task list and Today in light and dark, the empty state, the settings dialog, the command palette with results, the task details, the Ukrainian interface and the full effects of Apple devices in both appearances, on desktop and phone screens, with no violations. Two rules that axe leaves off by default are switched on: `label-content-name-mismatch` and `target-size`, which asks for 24 × 24 px targets or enough room around smaller ones (WCAG 2.2, 2.5.8).

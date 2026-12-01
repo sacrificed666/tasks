@@ -1,11 +1,11 @@
 @use "@/shared/styles/menu" as *;
+@use "@/shared/styles/mixins" as *;
 
 .chip {
   @include chip;
 
   &[data-active] {
-    background-color: var(--color-accent-soft);
-    color: var(--color-accent-bright);
+    @include chosen;
   }
 
   // Tags typed in the title get the same outline as other recognised chips

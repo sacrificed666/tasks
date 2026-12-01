@@ -48,7 +48,7 @@
   touch-action: pan-y;
   transition:
     opacity var(--duration-base) var(--ease-out),
-    translate var(--duration-slow) var(--ease-spring),
+    translate var(--duration-slow) var(--ease-out),
     background-color var(--duration-fast) var(--ease-out),
     box-shadow var(--duration-base) var(--ease-out);
 
@@ -72,7 +72,7 @@
   }
 
   @include hover {
-    background-color: var(--color-fill);
+    background-color: var(--hover-fill);
   }
 
   .item[data-leaving] & {
@@ -115,6 +115,15 @@
         ". meta actions";
       row-gap: 2px;
       padding-block: 10px 6px;
+
+      // The chips keep close under the title; the larger buttons reach into the padding
+      .meta {
+        align-self: start;
+      }
+
+      .actions {
+        margin-block: -6px -4px;
+      }
     }
 
     &::before {
@@ -148,7 +157,7 @@
     background-color var(--duration-fast) var(--ease-out);
 
   @include hover {
-    background-color: var(--color-fill);
+    background-color: var(--hover-fill);
   }
 
   .row[data-completed] & {
@@ -243,7 +252,10 @@
   white-space: nowrap;
 }
 
+// Chips reach a little past their pill on touch screens, short of the line above
 .tag {
+  @include touch-reach(4px, 0);
+
   padding-inline: 8px;
   color: var(--color-accent-bright);
   transition:
@@ -257,6 +269,8 @@
 }
 
 .project {
+  @include touch-reach(4px, 0);
+
   gap: 4px;
   padding-inline: 4px 9px;
   color: var(--color-text-secondary);
@@ -330,7 +344,7 @@
   opacity: 0;
   transition:
     opacity var(--duration-fast) var(--ease-out),
-    scale var(--duration-base) var(--ease-bounce);
+    scale var(--duration-base) var(--ease-out);
 
   .item[data-armed] & {
     scale: 1.25;
@@ -380,7 +394,7 @@
 
   @include hover {
     color: var(--color-text);
-    background-color: var(--color-fill);
+    background-color: var(--hover-fill);
   }
 
   .row[data-dragging] & {

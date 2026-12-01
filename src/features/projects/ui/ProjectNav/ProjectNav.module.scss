@@ -59,7 +59,7 @@
   @include pressable(0.97);
 
   @include hover {
-    background-color: var(--color-fill);
+    background-color: var(--hover-fill);
   }
 
   &[aria-current="page"] {

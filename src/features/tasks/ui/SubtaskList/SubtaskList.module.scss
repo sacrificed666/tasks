@@ -47,7 +47,7 @@
   transition: background-color var(--duration-fast) var(--ease-out);
 
   @include hover {
-    background-color: var(--color-fill);
+    background-color: var(--hover-fill);
   }
 
   // One ring around the row while its title is edited, like the add field

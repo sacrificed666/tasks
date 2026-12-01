@@ -73,7 +73,7 @@
   background-color: var(--color-fill);
 
   @include hover {
-    background-color: var(--color-fill-strong);
+    background-color: var(--hover-fill);
   }
 }
 

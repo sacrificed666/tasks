@@ -187,6 +187,8 @@ The sort button next to the list title offers:
 
 The chosen order applies to every list and project and is remembered.
 
+Under **Show** the same menu narrows a list to one kind of task: with a due date, without one, with subtasks, with notes, with tags or repeating. While it narrows the list, the button names the kind instead of the order and wears the chosen look; the choice is remembered too, and a search always looks through every task.
+
 ## 🔎 Search
 
 - 🔎 Search from the top of the sidebar, the 🔍 button on phones or press <kbd>/</kbd>.

@@ -18,6 +18,9 @@ export const selectCurrentProject = (state: RootState) => {
 
 // The search text
 export const selectQuery = (state: RootState) => state.view.query;
+
+// Which kind of task the list shows
+export const selectShow = (state: RootState) => state.view.show;
 // Whether a search is active
 export const selectSearching = (state: RootState) => state.view.query.trim() !== "";
 // The sort order

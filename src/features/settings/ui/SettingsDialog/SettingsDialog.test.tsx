@@ -43,12 +43,13 @@ describe("SettingsDialog", () => {
     expect(effects).toHaveAccessibleDescription("On this device: Reduced");
     await user.click(within(effects).getByRole("radio", { name: "Full" }));
     expect(store.getState().settings.effects).toBe("full");
-    expect(effects).not.toHaveAccessibleDescription();
+    expect(effects).toHaveAccessibleDescription("Blur, light and motion of the glass");
   });
 
-  it("switches the language and closes", async () => {
+  it("switches the language from its picker and closes", async () => {
     const { store, user } = openSettings();
-    await user.click(group("Language").getByRole("radio", { name: "Українська" }));
+    await user.click(screen.getByRole("button", { name: "Language English" }));
+    await user.click(await screen.findByRole("button", { name: "Українська" }));
     await waitFor(() => {
       expect(store.getState().settings.locale).toBe("uk");
     });

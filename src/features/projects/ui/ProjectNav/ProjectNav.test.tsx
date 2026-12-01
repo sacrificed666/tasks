@@ -20,7 +20,7 @@ const tasks = [
 // The project names in the order of the sidebar
 const order = () =>
   within(screen.getByRole("navigation", { name: "Projects" }))
-    .getAllByRole("button", { name: /\(\d+\)$/u })
+    .getAllByRole("button", { name: / \d+$/u })
     .map((button) => button.getAttribute("aria-label"));
 
 describe("ProjectNav", () => {
@@ -32,9 +32,9 @@ describe("ProjectNav", () => {
       </DndContext>,
       { preloadedState: makeState(tasks, "project:home", "", projects) },
     );
-    expect(order()).toEqual(["Work (1)", "Home (2)"]);
-    expect(screen.getByRole("button", { name: "Home (2)" })).toHaveAttribute("aria-current", "page");
-    await user.click(screen.getByRole("button", { name: "Work (1)" }));
+    expect(order()).toEqual(["Work 1", "Home 2"]);
+    expect(screen.getByRole("button", { name: "Home 2" })).toHaveAttribute("aria-current", "page");
+    await user.click(screen.getByRole("button", { name: "Work 1" }));
     expect(store.getState().view.list).toBe("project:work");
     expect(onNavigate).toHaveBeenCalledOnce();
   });
@@ -46,13 +46,13 @@ describe("ProjectNav", () => {
       </DndContext>,
       { preloadedState: makeState(tasks, "all", "", projects) },
     );
-    const work = screen.getByRole("button", { name: "Work (1)" });
+    const work = screen.getByRole("button", { name: "Work 1" });
     work.focus();
     await user.keyboard("{Alt>}{ArrowUp}{/Alt}");
-    expect(order()).toEqual(["Work (1)", "Home (2)"]);
+    expect(order()).toEqual(["Work 1", "Home 2"]);
     await user.keyboard("{Alt>}{ArrowDown}{/Alt}");
-    expect(order()).toEqual(["Home (2)", "Work (1)"]);
-    expect(screen.getByRole("button", { name: "Work (1)" })).toHaveFocus();
+    expect(order()).toEqual(["Home 2", "Work 1"]);
+    expect(screen.getByRole("button", { name: "Work 1" })).toHaveFocus();
   });
 
   it("explains projects before there are any and creates one", async () => {

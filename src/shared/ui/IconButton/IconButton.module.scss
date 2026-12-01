@@ -51,7 +51,7 @@
 
   @include hover {
     color: var(--color-text);
-    background-color: var(--color-fill);
+    background-color: var(--hover-fill);
   }
 
   &:active:not(:disabled),

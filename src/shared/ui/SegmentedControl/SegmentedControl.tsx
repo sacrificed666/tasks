@@ -1,4 +1,4 @@
-import { useId, useState } from "react";
+import { useId } from "react";
 
 import { cx } from "@/shared/lib/cx";
 
@@ -21,6 +21,8 @@ interface SegmentedControlProps<Value extends string> {
   onChange: (value: Value) => void;
   name?: string;
   description?: string;
+  // The id of a hint shown elsewhere, such as beside the control in a settings row
+  describedBy?: string;
   hideLabel?: boolean;
   className?: string;
 }
@@ -33,33 +35,23 @@ const SegmentedControl = <Value extends string>({
   onChange,
   name,
   description,
+  describedBy,
   hideLabel = false,
   className,
 }: SegmentedControlProps<Value>) => {
   const generatedName = useId();
   const descriptionId = useId();
-  const [direction, setDirection] = useState<"forward" | "backward">("forward");
   const selectedIndex = Math.max(
     options.findIndex((option) => option.value === value),
     0,
   );
 
-  // Slides the indicator towards the chosen segment
-  const select = (index: number, next: Value) => {
-    setDirection(index >= selectedIndex ? "forward" : "backward");
-    onChange(next);
-  };
-
   return (
-    <fieldset className={cx(styles.control, className)} aria-describedby={description ? descriptionId : undefined}>
+    <fieldset className={cx(styles.control, className)} aria-describedby={description ? descriptionId : describedBy}>
       <legend className={hideLabel ? "visually-hidden" : styles.legend}>{label}</legend>
-      <div
-        className={styles.track}
-        data-direction={direction}
-        style={{ "--count": options.length, "--index": selectedIndex }}
-      >
+      <div className={styles.track} style={{ "--count": options.length, "--index": selectedIndex }}>
         <span className={styles.indicator} aria-hidden="true" />
-        {options.map((option, index) => (
+        {options.map((option) => (
           <label
             key={option.value}
             className={styles.option}
@@ -72,7 +64,7 @@ const SegmentedControl = <Value extends string>({
               name={name ?? generatedName}
               value={option.value}
               checked={option.value === value}
-              onChange={() => select(index, option.value)}
+              onChange={() => onChange(option.value)}
             />
             {option.icon ? <Icon name={option.icon} className={styles.icon} /> : null}
             <span className={styles.label}>{option.label}</span>

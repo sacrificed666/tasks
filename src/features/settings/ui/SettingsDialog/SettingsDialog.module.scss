@@ -33,6 +33,7 @@
 }
 
 .section {
+  container: settings-section / inline-size;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -129,7 +130,7 @@
   box-shadow: inset 0 0 0 1px var(--color-separator);
   transition:
     box-shadow var(--duration-fast) var(--ease-out),
-    scale var(--duration-slow) var(--ease-bounce);
+    scale var(--duration-slow) var(--ease-out);
 
   .backdrop:hover & {
     scale: 1.03;
@@ -229,60 +230,64 @@
   }
 }
 
-.languages {
+// One setting a row: words on the left, control on the right, under a hairline;
+// the section measures itself, so a phone puts the control under its name
+.setting {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 4px;
-
-  // One column where two would cut the longer names
-  @container (width < 18rem) {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-.language {
-  position: relative;
-  display: flex;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  gap: 6px;
-  min-block-size: 42px;
-  padding-inline: 8px 6px;
-  border-radius: var(--section-inner-radius);
-  font-size: 0.875rem;
-  cursor: pointer;
-  transition: background-color var(--duration-fast) var(--ease-out);
+  gap: 8px 14px;
+  padding-block-start: 10px;
+  box-shadow: inset 0 1px 0 var(--color-separator);
 
-  @include hover {
-    background-color: var(--color-fill);
-  }
+  @container settings-section (width < 24rem) {
+    grid-template-columns: minmax(0, 1fr);
 
-  &:has(:checked) {
-    background-color: var(--color-accent-soft);
-    font-weight: 600;
-  }
+    > .settingControl {
+      justify-self: stretch;
 
-  &:has(:focus-visible) {
-    outline: 2px solid var(--color-focus);
-    outline-offset: -2px;
+      > * {
+        flex: 1;
+      }
+    }
   }
 }
 
-.languageName {
-  flex: 1;
+// Right under the section's title the first row needs no hairline
+.sectionTitle + .setting {
+  padding-block-start: 0;
+  box-shadow: none;
+}
+
+.settingText {
   min-inline-size: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
-// Only the chosen language makes room for its check mark
-.languageCheck {
-  display: none;
-  flex: none;
-  font-size: 1rem;
-  color: var(--color-accent-bright);
+.settingName {
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
 
-  .language:has(:checked) & {
-    display: block;
+.settingHint {
+  margin-block-start: 2px;
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  color: var(--color-text-secondary);
+  text-wrap: pretty;
+}
+
+// Segments share the width they are given, so beside the name they get a fair one
+.settingControl {
+  display: flex;
+  min-inline-size: 15rem;
+  justify-content: flex-end;
+
+  > fieldset {
+    flex: 1;
+  }
+
+  // Three choices need room for the longest of them, such as "Спрощені"
+  &:has(label:nth-of-type(3)) {
+    min-inline-size: 18.5rem;
   }
 }

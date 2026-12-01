@@ -3,6 +3,7 @@ import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 import { projectRemoved } from "@/features/projects/model/projectsSlice";
 
 import { projectView, type ViewId } from "./lists";
+import type { ShowFilter } from "./show";
 import type { SortMode } from "./sort";
 
 export type Overlay =
@@ -15,17 +16,19 @@ export interface ViewState {
   list: ViewId;
   query: string;
   sort: SortMode;
+  show: ShowFilter;
   showCompleted: boolean;
   detailsId: string | null;
   overlay: Overlay | null;
 }
 
-export type ViewPreferences = Pick<ViewState, "list" | "sort" | "showCompleted">;
+export type ViewPreferences = Pick<ViewState, "list" | "sort" | "show" | "showCompleted">;
 
 export const initialViewState: ViewState = {
   list: "all",
   query: "",
   sort: "manual",
+  show: "all",
   showCompleted: true,
   detailsId: null,
   overlay: null,
@@ -45,6 +48,9 @@ export const viewSlice = createSlice({
     },
     sortChanged(state, action: PayloadAction<SortMode>) {
       state.sort = action.payload;
+    },
+    showChanged(state, action: PayloadAction<ShowFilter>) {
+      state.show = action.payload;
     },
     completedVisibilityToggled(state) {
       state.showCompleted = !state.showCompleted;
@@ -74,6 +80,7 @@ export const {
   listChanged,
   queryChanged,
   sortChanged,
+  showChanged,
   completedVisibilityToggled,
   detailsOpened,
   detailsClosed,

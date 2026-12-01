@@ -9,6 +9,13 @@
   inherits: false;
 }
 
+// How lit a glass rim is by the accent, animated as the pointer comes and goes
+@property --rim-tone {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
 @property --light-strength {
   syntax: "<number>";
   inherits: true;
@@ -40,15 +47,19 @@
   --color-fill-strong: rgb(20 32 64 / 11%);
   --color-shade: rgb(20 32 64 / 12%);
   --color-separator: rgb(20 32 64 / 10%);
-  --color-danger: #c4281f;
+  --color-danger: #9a1b15;
   --color-warning: #954d00;
   --color-success: #17924f;
   --color-star: #f08c00;
   --color-on-accent: #ffffff;
+  // On light glass the "bright" accent is a deeper one, so its words stay readable
+  --color-accent-bright: color-mix(in oklab, var(--color-accent), black 30%);
 
   --tone-all: #3d6bff;
   --tone-today: #e89200;
   --tone-upcoming: #e5484d;
+  // Overdue words stay a deep red; a tint of overdue takes a brighter one
+  --tone-overdue: #e5484d;
   --tone-important: #f08c00;
   --tone-completed: #1f9d55;
 
@@ -108,7 +119,7 @@
   --color-fill-strong: rgb(255 255 255 / 14%);
   --color-shade: rgb(0 0 0 / 30%);
   --color-separator: rgb(255 255 255 / 11%);
-  --color-danger: #ff6b61;
+  --color-danger: #ff857c;
   --color-warning: #ffb340;
   --color-success: #32d583;
   --color-star: #ffb020;
@@ -127,6 +138,7 @@
   --tone-all: #5b8cff;
   --tone-today: #ffb340;
   --tone-upcoming: #ff6b61;
+  --tone-overdue: #ff6b61;
   --tone-important: #ffb020;
   --tone-completed: #32d583;
 
@@ -200,70 +212,11 @@
   --radius-in-card: calc(var(--radius-xl) - 16px);
   --radius-in-sheet: calc(var(--radius-sheet) - 20px);
 
+  // Under the pointer a control takes a breath of the accent, as in Finance
+  --hover-fill: color-mix(in srgb, var(--color-accent) 13%, transparent);
+
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-  --ease-spring: linear(
-    0,
-    0.047,
-    0.156,
-    0.292,
-    0.431,
-    0.561,
-    0.673,
-    0.766,
-    0.839,
-    0.896,
-    0.937,
-    0.966,
-    0.986,
-    0.999,
-    1.006,
-    1.01,
-    1.011,
-    1.011,
-    1.01,
-    1.008,
-    1.007,
-    1.005,
-    1.004,
-    1.003,
-    1
-  );
-  --ease-bounce: linear(
-    0,
-    0.04,
-    0.139,
-    0.274,
-    0.424,
-    0.573,
-    0.711,
-    0.829,
-    0.926,
-    1,
-    1.052,
-    1.085,
-    1.102,
-    1.107,
-    1.102,
-    1.091,
-    1.076,
-    1.06,
-    1.044,
-    1.03,
-    1.017,
-    1.007,
-    0.999,
-    0.994,
-    0.991,
-    0.989,
-    0.989,
-    0.989,
-    0.99,
-    0.992,
-    0.994,
-    0.995,
-    1
-  );
 
   --duration-fast: 160ms;
   --duration-base: 280ms;

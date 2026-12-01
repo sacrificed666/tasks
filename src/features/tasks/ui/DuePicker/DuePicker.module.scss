@@ -16,7 +16,7 @@
   @include pressable(1.05);
 
   @include hover {
-    background-color: var(--color-fill-strong);
+    background-color: var(--hover-fill);
     color: var(--color-text);
   }
 
@@ -27,7 +27,7 @@
     background: none;
 
     @include hover {
-      background-color: var(--color-fill);
+      background-color: var(--hover-fill);
     }
   }
 
@@ -96,13 +96,12 @@
   @include pressable(0.94);
 
   @include hover {
-    background-color: var(--color-fill);
+    background-color: var(--hover-fill);
     color: var(--color-text);
   }
 
   &[aria-pressed="true"] {
-    background-color: var(--color-accent-soft);
-    color: var(--color-accent-bright);
+    @include chosen;
   }
 
   &:focus-visible {
