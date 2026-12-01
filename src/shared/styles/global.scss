@@ -21,12 +21,9 @@ html {
   touch-action: manipulation;
 }
 
-// Theme colours that fade when the appearance changes
+// Theme colours of the page
 body {
   min-block-size: 100svh;
-  transition:
-    background-color var(--duration-base) var(--ease-out),
-    color var(--duration-base) var(--ease-out);
   font-family: var(--font-sans);
   font-size: 1rem;
   line-height: 1.4;
@@ -34,6 +31,13 @@ body {
   background-color: var(--color-backdrop);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+// They fade when the appearance changes, not while the saved one is put on at the start
+:root[data-settled] body {
+  transition:
+    background-color var(--duration-base) var(--ease-out),
+    color var(--duration-base) var(--ease-out);
 }
 
 button,
