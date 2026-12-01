@@ -4,6 +4,10 @@ All notable changes to Tasks are documented here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+### Removed
+
+- ⚡ The **Effects** setting and its palette commands: every device gets the full effects, with the drifting aurora, blurred glass, refraction, the pointer light and grain. Reduced motion and reduced transparency in the system still hold the sky still and swap the blur for a solid tint.
+
 ## [1.1.0] - 2026-12-01
 
 ### Changed

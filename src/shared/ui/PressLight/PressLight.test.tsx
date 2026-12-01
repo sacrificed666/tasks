@@ -27,7 +27,6 @@ describe("PressLight", () => {
     vi.unstubAllGlobals();
     vi.restoreAllMocks();
     document.body.innerHTML = "";
-    delete document.documentElement.dataset.effects;
   });
 
   it("sends a ring from a pressed button that goes once it has spread", () => {
@@ -43,7 +42,7 @@ describe("PressLight", () => {
     unmount();
   });
 
-  it("leaves tiles, plain words, reduced effects and less motion alone", () => {
+  it("leaves tiles and plain words alone", () => {
     motion(false);
     render(<PressLight />);
     press(button(600));
@@ -51,8 +50,6 @@ describe("PressLight", () => {
     plain.href = "#";
     document.body.append(plain);
     press(plain);
-    document.documentElement.dataset.effects = "reduced";
-    press(button());
     expect(document.body.querySelector("span")).toBeNull();
   });
 

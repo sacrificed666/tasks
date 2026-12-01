@@ -12,14 +12,7 @@ import SegmentedControl from "@/shared/ui/SegmentedControl/SegmentedControl";
 import SwatchPicker from "@/shared/ui/SwatchPicker/SwatchPicker";
 
 import { selectSettings } from "../../model/selectors";
-import { EFFECTS, resolveEffects } from "../../model/settings";
-import {
-  accentChanged,
-  appearanceChanged,
-  backdropChanged,
-  effectsChanged,
-  glassChanged,
-} from "../../model/settingsSlice";
+import { accentChanged, appearanceChanged, backdropChanged, glassChanged } from "../../model/settingsSlice";
 import { ACCENTS, APPEARANCES, BACKDROPS, GLASS_STYLES } from "../../model/theme";
 import { changeLocale } from "../../model/thunks";
 import LanguagePicker from "../LanguagePicker/LanguagePicker";
@@ -82,13 +75,12 @@ const Row = ({ label, hint, hintId, children }: RowProps) => (
   </div>
 );
 
-// Theme with accent, background and glass, then effects and language
+// Theme with accent, background and glass, then the language
 const SettingsContent = () => {
   const dispatch = useAppDispatch();
   const { t } = useI18n();
-  const { appearance, accent, backdrop, glass, locale, effects } = useAppSelector(selectSettings);
+  const { appearance, accent, backdrop, glass, locale } = useAppSelector(selectSettings);
   const glassHint = useId();
-  const effectsHint = useId();
 
   return (
     <div className={styles.content}>
@@ -150,26 +142,7 @@ const SettingsContent = () => {
         </Row>
       </Section>
 
-      <Section icon="bolt" title={t("settings.general")}>
-        <Row
-          label={t("settings.effects")}
-          hintId={effectsHint}
-          hint={
-            effects === "auto"
-              ? t("settings.effects.device", { mode: t(`settings.effects.${resolveEffects(effects)}`) })
-              : t("settings.effects.hint")
-          }
-        >
-          <SegmentedControl
-            label={t("settings.effects")}
-            hideLabel
-            describedBy={effectsHint}
-            name="effects"
-            value={effects}
-            options={EFFECTS.map((value) => ({ value, label: t(`settings.effects.${value}`) }))}
-            onChange={(next) => dispatch(effectsChanged(next))}
-          />
-        </Row>
+      <Section icon="globe" title={t("settings.general")}>
         <Row label={t("settings.language")}>
           <LanguagePicker value={locale} onChange={(code) => void dispatch(changeLocale(code))} />
         </Row>

@@ -71,7 +71,6 @@ describe("loadPersistedState", () => {
       backdrop: "ocean",
       glass: "tinted",
       locale: "en",
-      effects: "auto",
     });
   });
 
@@ -106,7 +105,6 @@ describe("loadPersistedState", () => {
       backdrop: "aurora",
       glass: "clear",
       locale: "en",
-      effects: "auto",
     });
   });
 
@@ -143,7 +141,6 @@ describe("startPersistence", () => {
       backdrop: "nebula",
       glass: "tinted",
       locale: "uk",
-      effects: "auto",
     });
 
     stop();

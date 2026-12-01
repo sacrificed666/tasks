@@ -37,15 +37,6 @@ describe("SettingsDialog", () => {
     );
   });
 
-  it("explains what Auto effects mean on this device", async () => {
-    const { store, user } = openSettings();
-    const effects = screen.getByRole("group", { name: "Effects" });
-    expect(effects).toHaveAccessibleDescription("On this device: Reduced");
-    await user.click(within(effects).getByRole("radio", { name: "Full" }));
-    expect(store.getState().settings.effects).toBe("full");
-    expect(effects).toHaveAccessibleDescription("Blur, light and motion of the glass");
-  });
-
   it("switches the language from its picker and closes", async () => {
     const { store, user } = openSettings();
     await user.click(screen.getByRole("button", { name: "Language English" }));

@@ -206,7 +206,7 @@ Press <kbd>⌘</kbd>/<kbd>Ctrl</kbd>+<kbd>K</kbd> or the **⌘K** button at the 
 - 🧭 **Lists** and 📁 **Projects**: jump to any smart list or project.
 - ⚡ **Actions**: new task, new project, undo and redo (with a description of the step), complete all or mark all as active, clear completed and export.
 - ✅ **Tasks**: type to find tasks by title or notes; <kbd>Enter</kbd> opens their details.
-- 🔀 **Sort**, 🎨 **Appearance** and 🌍 **Language**: change the sort order, colour scheme, accent, background, glass, effects and language without opening the settings, or **Open settings**. Languages show their flags, projects their icons, and the current choice is marked with ✓.
+- 🔀 **Sort**, 🎨 **Appearance** and 🌍 **Language**: change the sort order, colour scheme, accent, background, glass and language without opening the settings, or **Open settings**. Languages show their flags, projects their icons, and the current choice is marked with ✓.
 - 🔎 **Search for “…”**: the last option always searches for the typed text.
 
 Matching is fuzzy: `gtt` finds **Go to Today** and `srt` finds **Sort by**. Use <kbd>↑</kbd>/<kbd>↓</kbd> to move, <kbd>Enter</kbd> to run and <kbd>Esc</kbd> to close.
@@ -227,9 +227,9 @@ Every change to your tasks and projects can be undone: completing, renaming, sta
 - 🔥 A **streak** counts the consecutive days with at least one completed task.
 - 🎊 Completing the last active task of a list or project shows “Everything in Today is done!” and a burst of confetti in your accent colours (skipped with reduced motion).
 
-## 🎨 Appearance, 🌍 language and ⚡ effects
+## 🎨 Appearance and 🌍 language
 
-The sliders button opens the **Settings** dialog, a bottom sheet on phones, with three sections: **Appearance**, **Effects** and **Language**. The ✕ button, <kbd>Esc</kbd> or the Back button on a phone closes it.
+The sliders button opens the **Settings** dialog, a bottom sheet on phones, with two sections: **Appearance** and **General**, which holds the language. The ✕ button, <kbd>Esc</kbd> or the Back button on a phone closes it.
 
 ![Settings with accents, backgrounds and glass](./images/settings.jpg)
 
@@ -249,10 +249,7 @@ The sliders button opens the **Settings** dialog, a bottom sheet on phones, with
   | ⬜ Plain    | A calm tint of the accent colour without moving parts, the lightest  |
 
 - 🫧 **Glass**: **Clear** keeps the panels see-through; **Tinted** makes them denser and easier to read on bright backgrounds.
-- ⚡ **Effects**: **Auto**, **Full** or **Reduced**:
-  - **Full** adds the drifting aurora, blurred glass, edge refraction, the pointer light and grain;
-  - **Reduced** keeps the look but swaps the blur for a denser tint and makes the backdrop still, for smooth scrolling on any computer;
-  - **Auto** picks Full on recent Macs and iPads and Reduced everywhere else; the settings show which one is in use.
+- ✨ Every device gets the full effects: the drifting aurora, blurred glass, edge refraction, the pointer light and grain. Reduced motion and reduced transparency in the system still hold the sky still and swap the blur for a solid tint.
 - 🌍 Ten languages with flags: 🇬🇧 English, 🇺🇦 Українська, 🇨🇿 Čeština, 🇩🇪 Deutsch, 🇪🇸 Español, 🇫🇷 Français, 🇮🇹 Italiano, 🇳🇱 Nederlands, 🇵🇱 Polski and 🇵🇹 Português. The whole interface, dates, plurals, notifications and quick add switch instantly; on the first visit the language follows your browser. See [Localization](./i18n.md).
 - 💾 All choices are saved and applied before the first paint, so the app never flashes the wrong theme.
 
@@ -317,7 +314,7 @@ Importing never deletes anything:
 
 ## 💾 Persistence and sync
 
-- 💾 Tasks, projects, the selected list, sort order, the completed section state, appearance, language and effects are saved to `localStorage` after every change.
+- 💾 Tasks, projects, the selected list, sort order, the completed section state, appearance and language are saved to `localStorage` after every change.
 - 🔄 Changes made in another tab of the same browser appear immediately.
 - 📌 After your first change the app asks the browser for persistent storage, so the tasks are not cleared when the disk runs low.
 - ⚠️ If the browser stops accepting changes, for example because its storage is full, a notification says so and offers **Export**, so nothing is lost without a warning.

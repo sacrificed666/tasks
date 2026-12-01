@@ -34,7 +34,7 @@ No. The error screen sits on top of your data: **Download a backup** saves the s
 
 ### 🐢 The app feels slow on my computer. What can I do?
 
-Open **Settings → Effects** and choose **Reduced**. It keeps the look but swaps the blurred glass for a denser tint and stops the moving background, the refraction and the pointer light, which are what slows down computers without a strong graphics chip. **Auto** already does this everywhere except Macs, iPhones and iPads. The **Plain** background is the lightest of all. Long lists are not a problem: the app stays responsive with thousands of tasks. See [Design system](./design.md#-effects-and-performance).
+Pick the **Plain** background in **Settings**: it has no moving parts and is the lightest of all. Turning on reduced motion or reduced transparency in the system stops the drifting background or swaps the blurred glass for a solid tint. Long lists are not a problem: the app stays responsive with thousands of tasks. See [Design system](./design.md#-effects-and-performance).
 
 ### 🖼️ How do I change the colours or the background?
 
@@ -42,7 +42,7 @@ Open **Settings** with the sliders button. Pick one of ten **accents**, one of s
 
 ### 🔮 Why do the glass edges bend the background only in some browsers?
 
-The refraction uses an SVG filter inside `backdrop-filter`, which only Chromium-based browsers render, and only with **Full** effects. Safari and Firefox get the same frosted glass without the lens effect. See [Design system](./design.md#-refraction).
+The refraction uses an SVG filter inside `backdrop-filter`, which only Chromium-based browsers render. Safari and Firefox get the same frosted glass without the lens effect. See [Design system](./design.md#-refraction).
 
 ### 🖱️ Is there a right-click menu?
 

@@ -24,7 +24,7 @@ A private task planner that lives in your browser: plan the day with smart lists
 - ✋ **Drag and drop** to reorder tasks or drop them on a list or project, and a context menu on right-click or long press
 - ↩️ **Undo and redo** for the last 50 changes to tasks and projects, each with a description
 - 🔎 **Search and commands**: one search across every list and a <kbd>⌘</kbd>/<kbd>Ctrl</kbd>+<kbd>K</kbd> palette for navigation, actions, sorting, appearance and language
-- 🎨 **Your way**: light, dark or automatic theme, ten accents, six backgrounds, clear or tinted glass and full or reduced effects
+- 🎨 **Your way**: light, dark or automatic theme, ten accents, six backgrounds, clear or tinted glass, with full effects on every device
 - 📱 **Phones**: a floating tab bar, swipes to complete or delete, haptics and a Back button that closes sheets instead of leaving the app
 - 💾 **Your data**: autosave with persistent storage and a warning when saving fails, sync between tabs, validated JSON import and export, offline mode, app shortcuts, a share target and update prompts
 - 🌍 **Ten languages**: English, Ukrainian, Czech, German, Spanish, French, Italian, Dutch, Polish and Portuguese, with correct plurals, dates and typography, loaded on demand
@@ -105,7 +105,6 @@ docker compose -f compose.yaml -f docker/development.yaml up --watch   # or: mak
 ## 📌 Good to know
 
 - 💾 **Tabs sync, devices do not.** Changes appear in every open tab of the same browser right away.
-- 🐢 **Effects follow the device.** Windows and Android get flat glass without blur by default; **Settings → Effects → Full** turns on blur, refraction and the moving aurora.
 - 🔍 **Edge refraction is Chromium only.** Other browsers get the same glass without the lens effect.
 
 > [!WARNING]

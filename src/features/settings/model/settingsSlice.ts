@@ -2,10 +2,10 @@ import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 
 import type { Locale } from "@/shared/i18n/locales";
 
-import { DEFAULT_SETTINGS, type Effects } from "./settings";
+import { DEFAULT_SETTINGS } from "./settings";
 import type { Accent, Appearance, Backdrop, GlassStyle } from "./theme";
 
-// Appearance, accent, backdrop, glass, language and effects
+// Appearance, accent, backdrop, glass and language
 export const settingsSlice = createSlice({
   name: "settings",
   initialState: { ...DEFAULT_SETTINGS },
@@ -25,11 +25,7 @@ export const settingsSlice = createSlice({
     localeChanged(state, action: PayloadAction<Locale>) {
       state.locale = action.payload;
     },
-    effectsChanged(state, action: PayloadAction<Effects>) {
-      state.effects = action.payload;
-    },
   },
 });
 
-export const { appearanceChanged, accentChanged, backdropChanged, glassChanged, localeChanged, effectsChanged } =
-  settingsSlice.actions;
+export const { appearanceChanged, accentChanged, backdropChanged, glassChanged, localeChanged } = settingsSlice.actions;

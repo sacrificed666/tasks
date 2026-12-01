@@ -1,7 +1,7 @@
 import { AxeBuilder } from "@axe-core/playwright";
 import { expect, test, type Locator, type Page } from "@playwright/test";
 
-import { clippedText, MAC_USER_AGENT, openPalette, preferences, runCommand, seed } from "./helpers";
+import { clippedText, openPalette, preferences, runCommand, seed } from "./helpers";
 
 test.use({ reducedMotion: "reduce" });
 
@@ -66,19 +66,6 @@ test("keeps the Ukrainian interface accessible", async ({ page }) => {
   await page.goto("./");
   await expect(page.locator("html")).toHaveAttribute("lang", "uk");
   expect(await violations(page)).toEqual([]);
-});
-
-test.describe("with the full effects of Apple devices", () => {
-  test.use({ userAgent: MAC_USER_AGENT });
-
-  for (const scheme of ["light", "dark"] as const) {
-    test(`keeps the glass readable in the ${scheme} scheme`, async ({ page }) => {
-      await preferences(page, { appearance: scheme });
-      await page.goto("./");
-      await expect(page.locator("html")).toHaveAttribute("data-effects", "full");
-      expect(await violations(page)).toEqual([]);
-    });
-  }
 });
 
 test("can be used with the keyboard alone", async ({ page, browserName }) => {

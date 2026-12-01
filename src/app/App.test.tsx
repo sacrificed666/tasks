@@ -99,7 +99,6 @@ describe("App shell", () => {
       backdrop: "nebula",
       glass: "tinted",
       locale: "en",
-      effects: "auto",
     });
     expect(document.documentElement.dataset).toMatchObject({
       appearance: "light",
@@ -221,20 +220,6 @@ describe("Layout", () => {
     expect(store.getState().settings.locale).toBe("de");
     expect(document.documentElement.lang).toBe("de");
     expect(screen.getByRole("textbox", { name: "Neue Aufgabe" })).toBeInTheDocument();
-  });
-
-  it("switches the effects level", async () => {
-    const { user, store } = renderApp();
-
-    const panel = await openSettings(user);
-    expect(panel.getByText("On this device: Reduced")).toBeInTheDocument();
-
-    await user.click(panel.getByRole("radio", { name: "Full" }));
-    expect(store.getState().settings.effects).toBe("full");
-    expect(document.documentElement.dataset.effects).toBe("full");
-
-    await user.click(panel.getByRole("radio", { name: "Reduced" }));
-    expect(document.documentElement.dataset.effects).toBe("reduced");
   });
 });
 

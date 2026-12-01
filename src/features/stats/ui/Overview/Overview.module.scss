@@ -1,7 +1,7 @@
 @use "@/shared/styles/mixins" as *;
 
 .card {
-  @include glass(var(--radius-xl), $content: true);
+  @include glass(var(--radius-xl));
   container: overview / inline-size;
   display: flex;
   flex-direction: column;

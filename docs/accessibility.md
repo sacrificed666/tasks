@@ -1,6 +1,6 @@
 # ♿ Accessibility
 
-The app aims at **WCAG 2.2 AA** in all ten languages, in both appearances, on phones and with every effects level. Accessibility is part of the definition of done: automated checks run on every pull request, see [How it is checked](#-how-it-is-checked).
+The app aims at **WCAG 2.2 AA** in all ten languages, in both appearances, and on phones. Accessibility is part of the definition of done: automated checks run on every pull request, see [How it is checked](#-how-it-is-checked).
 
 ## 🗺️ Structure
 
@@ -23,7 +23,7 @@ The app aims at **WCAG 2.2 AA** in all ten languages, in both appearances, on ph
 - 🔢 List, project and tag buttons announce their counters, for example _Today (3)_, the current one is marked with `aria-current` and toggles expose `aria-pressed`.
 - 🏷️ Every accessible name contains the visible label (WCAG 2.5.3 Label in Name), so voice control works with what is on screen: the phone tab bar is named after its short labels (_Planned_, _Starred_), counters are separated from labels by a space, and the **⌘K** button is called _Command palette (⌘K)_.
 - 🧩 The palette follows the ARIA combobox pattern, the context menu the menu pattern with `menuitem` and `menuitemradio` roles.
-- 🎛️ Every group of choices in the settings (appearance, accent, background, glass, effects and language) is a set of native radio buttons inside a `fieldset` with a `legend`, so screen readers announce the group with each option; the glass and effects hints are linked with `aria-describedby`.
+- 🎛️ Every group of choices in the settings (appearance, accent, background, glass and language) is a set of native radio buttons inside a `fieldset` with a `legend`, so screen readers announce the group with each option; the glass hint is linked with `aria-describedby`.
 - 🔊 Notifications, search and palette result counts and drag and drop steps, including drops on the sidebar, are announced through live regions.
 - 📴 The offline badge sits in an `output` that stays on the page while the app is online, so going offline is announced: a live region that appears together with its message is often never read.
 - 📊 Project progress in the overview is read as the project name with its count, followed by a description such as _1 of 2 done_.
@@ -63,7 +63,7 @@ The interface is held to a few published guidelines beyond the automated checks:
 
 ## ✅ How it is checked
 
-- 🤖 **axe-core** runs in the end-to-end tests on the task list and Today in light and dark, the empty state, the settings dialog, the command palette with results, the task details, the Ukrainian interface and the full effects of Apple devices in both appearances, on desktop and phone screens, with no violations. Two rules that axe leaves off by default are switched on: `label-content-name-mismatch` and `target-size`, which asks for 24 × 24 px targets or enough room around smaller ones (WCAG 2.2, 2.5.8).
+- 🤖 **axe-core** runs in the end-to-end tests on the task list and Today in light and dark, the empty state, the settings dialog, the command palette with results, the task details, the Ukrainian interface in both appearances, on desktop and phone screens, with no violations. Two rules that axe leaves off by default are switched on: `label-content-name-mismatch` and `target-size`, which asks for 24 × 24 px targets or enough room around smaller ones (WCAG 2.2, 2.5.8).
 - ⌨️ A keyboard test checks that the first <kbd>Tab</kbd> reaches the skip link and that it moves focus to the task list.
 - 🖍️ A forced colours test checks that the chosen option of a segmented control keeps a visible highlight.
 - 📏 Three views in Dutch are checked for sideways scrolling at 320 px.
