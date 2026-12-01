@@ -10,7 +10,7 @@ describe("Footer", () => {
   it("credits the author, the version and the source code", () => {
     renderWithStore(<Footer />);
     expect(screen.getByRole("contentinfo")).toHaveTextContent(`© ${new Date().getFullYear()} Illia Movchko`);
-    expect(screen.getByRole("link", { name: /^v1\.1\.0/ })).toHaveAttribute("href", SITE.changelog);
+    expect(screen.getByRole("link", { name: /^v1\.1\.1/ })).toHaveAttribute("href", SITE.changelog);
     expect(screen.getByRole("link", { name: /^Source code/ })).toHaveAttribute("href", SITE.repository);
     expect(screen.getAllByRole("link")).toHaveLength(2);
   });
