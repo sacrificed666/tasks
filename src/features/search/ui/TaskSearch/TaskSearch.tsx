@@ -62,7 +62,7 @@ const TaskSearch = ({ inputRef, onClose }: TaskSearchProps) => {
         <button
           type="button"
           className={styles.hint}
-          aria-label={`${t("header.palette")} (${shortcut})`}
+          aria-label={`${t("header.palette")} ${shortcut}`}
           aria-keyshortcuts="Meta+K Control+K"
           onClick={() => dispatch(overlayOpened({ kind: "palette" }))}
         >

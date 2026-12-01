@@ -45,25 +45,18 @@
 .indicator {
   position: absolute;
   border-radius: var(--radius-full);
-  background-color: var(--glass-tint-pressed);
+  background-color: var(--color-accent-soft);
   inset-block: var(--inset);
-  left: calc(var(--inset) + var(--index) * var(--segment));
-  right: calc(var(--inset) + (var(--count) - var(--index) - 1) * var(--segment));
+  inset-inline-start: var(--inset);
+  inline-size: var(--segment);
   z-index: 0;
   box-shadow:
     0 2px 8px -2px var(--color-shade),
+    inset 0 0 0 1px color-mix(in srgb, var(--color-accent) 38%, transparent),
     inset 0 1px 0 rgb(255 255 255 / 14%);
-  transition:
-    left var(--duration-slow) var(--ease-spring),
-    right var(--duration-slow) var(--ease-spring);
-}
-
-.track[data-direction="forward"] .indicator {
-  transition-delay: 70ms, 0ms;
-}
-
-.track[data-direction="backward"] .indicator {
-  transition-delay: 0ms, 70ms;
+  // It slides by its own width, so the move never touches the layout
+  translate: calc(var(--index) * 100%) 0;
+  transition: translate var(--duration-slow) var(--ease-out);
 }
 
 .option {

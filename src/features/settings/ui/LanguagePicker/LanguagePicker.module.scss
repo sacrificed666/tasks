@@ -1,0 +1,84 @@
+@use "@/shared/styles/mixins" as *;
+
+// The chosen language as a capsule with its flag; it opens the list under it
+.trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-inline-size: 100%;
+  block-size: 40px;
+  padding-inline: 12px 10px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-fill);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  white-space: nowrap;
+  @include pressable(0.98);
+
+  @include hover {
+    background-color: var(--hover-fill);
+  }
+
+  &[aria-expanded="true"] {
+    @include chosen;
+  }
+}
+
+.name {
+  flex: 1;
+  min-inline-size: 0;
+  overflow: hidden;
+  text-align: start;
+  text-overflow: ellipsis;
+}
+
+.chevron {
+  flex: none;
+  font-size: 1rem;
+  color: var(--color-text-tertiary);
+  transition: rotate var(--duration-base) var(--ease-out);
+
+  .trigger[aria-expanded="true"] & {
+    rotate: 180deg;
+  }
+}
+
+.panel {
+  inline-size: min(15rem, calc(100vw - 24px));
+}
+
+// A language a row, the chosen one in the chosen look with a check mark
+.option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  inline-size: 100%;
+  min-block-size: 40px;
+  padding-inline: 10px;
+  border-radius: var(--radius-in-popover);
+  font-size: 0.9375rem;
+  text-align: start;
+  transition: background-color var(--duration-fast) var(--ease-out);
+
+  @include hover {
+    background-color: var(--hover-fill);
+  }
+
+  &[aria-pressed="true"] {
+    @include chosen;
+  }
+
+  &:focus-visible {
+    outline-offset: -2px;
+  }
+}
+
+.check {
+  flex: none;
+  font-size: 1rem;
+  opacity: 0;
+
+  .option[aria-pressed="true"] & {
+    opacity: 1;
+  }
+}

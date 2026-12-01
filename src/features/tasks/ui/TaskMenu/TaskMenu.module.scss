@@ -48,13 +48,12 @@
   @include pressable(0.92);
 
   @include hover {
-    background-color: var(--color-fill);
+    background-color: var(--hover-fill);
     color: var(--color-text);
   }
 
   &[aria-checked="true"] {
-    background-color: var(--color-accent-soft);
-    color: var(--color-accent-bright);
+    @include chosen;
   }
 
   &:focus-visible {

@@ -15,7 +15,7 @@
   box-shadow: 0 0 12px var(--color-accent-glow);
   transform: scaleX(var(--progress));
   transform-origin: left center;
-  transition: transform var(--duration-slow) var(--ease-spring);
+  transition: transform var(--duration-slow) var(--ease-out);
 
   // Grows from empty when it first appears
   @starting-style {

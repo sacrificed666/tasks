@@ -8,7 +8,7 @@
   overflow: hidden;
   transition:
     opacity var(--duration-base) var(--ease-out),
-    translate var(--duration-slow) var(--ease-spring);
+    translate var(--duration-slow) var(--ease-out);
 
   @starting-style {
     opacity: 0;

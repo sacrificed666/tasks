@@ -24,7 +24,7 @@
   transition: background-color var(--duration-fast) var(--ease-out);
 
   @include hover {
-    background-color: var(--color-fill);
+    background-color: var(--hover-fill);
   }
 
   &:focus-visible {
@@ -60,7 +60,7 @@
   @include pressable(1.05);
 
   @include hover {
-    background-color: var(--color-fill-strong);
+    background-color: var(--hover-fill);
     color: var(--color-text);
   }
 

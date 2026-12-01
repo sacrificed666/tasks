@@ -48,6 +48,10 @@ const ProjectForm = ({ project, onClose }: ProjectFormProps) => {
   const [color, setColor] = useState<ProjectColor>(project?.color ?? suggestProjectColor(projectCount));
   const [confirming, setConfirming] = useState(false);
   const valid = normalizeProjectName(label) !== "";
+  // A missing name is named once a save was tried, not while the form is blank
+  const [tried, setTried] = useState(false);
+  const errorId = useId();
+  const nameError = tried && !valid;
 
   // Focuses the name field when the dialog opens
   useEffect(() => {
@@ -57,7 +61,11 @@ const ProjectForm = ({ project, onClose }: ProjectFormProps) => {
   // Saves the project, or creates it and opens it
   const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (!valid) return;
+    if (!valid) {
+      setTried(true);
+      inputRef.current?.focus();
+      return;
+    }
     const name = joinProjectName(emoji, label);
     if (project) dispatch(projectUpdated(project.id, { name, color }));
     else dispatch(createProject({ name, color }));
@@ -99,11 +107,17 @@ const ProjectForm = ({ project, onClose }: ProjectFormProps) => {
             placeholder={t("project.namePlaceholder")}
             autoComplete="off"
             enterKeyHint="done"
-            aria-describedby={hintId}
+            aria-invalid={nameError || undefined}
+            aria-describedby={nameError ? `${errorId} ${hintId}` : hintId}
             onChange={(event) => setLabel(event.target.value)}
           />
         </div>
       </div>
+      {nameError ? (
+        <p id={errorId} className={styles.error} aria-live="polite">
+          {t("project.nameMissing")}
+        </p>
+      ) : null}
       <p id={hintId} className={styles.hint}>
         {t("project.nameHint")}
       </p>
@@ -147,7 +161,7 @@ const ProjectForm = ({ project, onClose }: ProjectFormProps) => {
           <button type="button" className={styles.secondary} onClick={onClose}>
             {t("project.cancel")}
           </button>
-          <button type="submit" className={styles.primary} disabled={!valid}>
+          <button type="submit" className={styles.primary}>
             {project ? t("project.save") : t("project.create")}
           </button>
         </div>

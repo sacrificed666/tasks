@@ -1,13 +1,14 @@
 # 🎨 Design system
 
-Controls are made of a translucent **glass** material that blurs, tints and bends the content behind it, catches light on its edges and reacts to touch with soft, springy motion. Everything is built with standard CSS and a small amount of SVG; the refraction layer is a progressive enhancement.
+Controls are made of a translucent **glass** material that blurs, tints and bends the content behind it, catches light on its edges and in the accent's colour, and reacts to touch with short, calm motion. Everything is built with standard CSS and a small amount of SVG; the refraction layer is a progressive enhancement.
 
 ## 💡 Principles
 
 - 🫧 **Controls float, content flows.** There is no header or footer bar: the sidebar, the composer, the phone toolbar and every overlay are glass islands floating over the backdrop. Task rows are content: they sit together on one grouped glass panel instead of being glass themselves, which is both calmer to read and much cheaper to render.
 - ⭕ **Concentric shapes.** Capsules for controls, rounded rectangles for rows, and every inner radius is the outer radius minus the padding between them: items 6 px inside a 28 px popover are rounded 22 px, sections 16 px inside a 40 px sheet 24 px and the tiles in them 12 px, while the segmented buttons in them stay capsules like every other control. A round button that hugs an edge sets the radius of its container instead, which is why the composer is a capsule. The `--radius-in-*` tokens hold these differences, so a change to an outer radius carries inwards.
-- 💡 **Light, not borders.** Edges are drawn by a specular rim and inner highlights rather than solid strokes.
-- 🌊 **Motion with mass.** Transitions use spring curves; nothing snaps unless the user asked for reduced motion.
+- 💡 **Light, not borders.** Edges are drawn by a specular rim and inner highlights rather than solid strokes. Every glass carries a soft light of the accent in its top corner, and under a mouse its rim takes the accent. What lights up under a mouse takes `--hover-fill`, a soft tint of the accent, and the overview's tiles take their colour while they hold a count.
+- 👆 **A press answers.** A drawn button sends a ring of light from the point of the press (`PressLight`), in the accent, its own red for destructive buttons, or its words' colour on an accent fill.
+- 🌊 **Calm motion.** Transitions ease out without springs or bounces; nothing snaps unless the user asked for reduced motion.
 - 🎨 **Personal, not noisy.** Ten accents, six backgrounds and two glass styles let everyone make the app their own without ever losing legibility.
 
 ## 🧭 App shell
@@ -226,30 +227,25 @@ Tokens live in `src/shared/styles/_tokens.scss` as CSS custom properties; accent
 | 🫧 Glass      | `--glass-tint*` (incl. `--glass-tint-content`), `--glass-blur*`, `--glass-saturate`, `--glass-brightness`, `--glass-rim`, `--glass-sheen`, `--glass-edge`, `--glass-shadow*`, `--bar-shadow`                                |
 | 🌌 Backdrop   | `--backdrop-base`, `--accent-orb-1` … `--accent-orb-5`, `--orb-1` … `--orb-5`, `--orb-opacity`, `--orb-blend`, `--waves-filter`, `--waves-opacity`, `--grain-opacity`, `--star-color`                                       |
 | ⭕ Shape      | `--radius-sm` 12 px, `--radius-md` 16 px, `--radius-lg` 22 px, `--radius-xl` 28 px, `--radius-sheet` 40 px, `--radius-full`; inner radii `--radius-in-popover`, `--radius-in-menu`, `--radius-in-card`, `--radius-in-sheet` |
-| 🌊 Motion     | `--ease-out`, `--ease-in-out`, `--ease-spring`, `--ease-bounce`, `--duration-fast`, `--duration-base`, `--duration-slow`                                                                                                    |
+| 🌊 Motion     | `--ease-out`, `--ease-in-out`, `--duration-fast`, `--duration-base`, `--duration-slow`, `--rim-tone` (how much of the accent the rim carries)                                                                               |
 | 📐 Layout     | `--layout-width` (76 rem, 92 rem from 1240 px), `--sidebar-width` (16.75 rem), `--inspector-width` (20 rem), `--tabbar-offset` (0, or 76 px below 900 px), `--titlebar-height`                                              |
 
 ## 🌊 Motion
 
-The two spring curves are sampled from a damped harmonic oscillator and expressed with the CSS `linear()` function:
-
-| Token           | Damping ratio | Overshoot | Typical use                              |
-| --------------- | ------------- | --------- | ---------------------------------------- |
-| `--ease-spring` | 0.82          | ≈ 1 %     | Indicators, rows entering, notifications |
-| `--ease-bounce` | 0.58          | ≈ 11 %    | Presses on buttons and checkboxes        |
+Every curve eases out: `--ease-out` for things that arrive and `--ease-in-out` for things that move across; there are no springs or bounces, so presses, indicators and rows settle without overshooting.
 
 Notable interactions:
 
-- 💧 **Fluid segmented control**: the selected pill moves its leading edge first and its trailing edge 70 ms later, so it stretches like a droplet before settling.
+- 💧 **Segmented control**: the selected pill slides to the chosen segment by `translate`, so the move never touches the layout; the tab bar's pill does the same.
 - 🌱 **Entering rows** fade and scale in with `@starting-style`.
 - 🍂 **Leaving rows** fade out while their grid track collapses from `1fr` to `0fr`, letting neighbours glide into place.
 - 👆 **Glass presses**: glass buttons grow slightly and brighten when pressed, as the material "flexes".
 - 📋 **Popovers and menus**: native popovers that scale in from their button or, for the context menu, from the corner closest to the pointer.
 - ✋ **Dragging**: the dragged row fades to a placeholder while a slightly tilted glass copy follows the pointer; sidebar targets light up with an accent ring.
 - 🗔 **Dialogs**: the palette drops in near the top of the screen, sheets rise from the bottom on phones; both fade the page behind a blurred backdrop.
-- 👉 **Swipes**: rows follow the finger with rubber-band resistance past 132 px. A tinted layer underneath reveals ✓ or 🗑️, which grows and fills with colour once the action is armed; releasing springs the row back.
+- 👉 **Swipes**: rows follow the finger with rubber-band resistance past 132 px. A tinted layer underneath reveals ✓ or 🗑️, which grows and fills with colour once the action is armed; releasing eases the row back.
 - 📖 **Page swipes**: the list follows a page swipe at a third of the finger's speed and settles back when it ends; the next list fades in from 32 px on the side the finger moved away from.
-- 🧭 **Tab bar**: the selected tab's glass pill slides on `--ease-spring`, and the Today badge turns red when something is overdue.
+- 🧭 **Tab bar**: the selected tab's glass pill slides on `--ease-out`, and the Today badge turns red when something is overdue.
 - 🔝 **Condensing title**: on phones the toolbar's small title rises into place while the large one scrolls away.
 - 🎊 **Confetti**: finishing a list releases particles in the accent and aurora colours from the checkbox, animated with the Web Animations API.
 

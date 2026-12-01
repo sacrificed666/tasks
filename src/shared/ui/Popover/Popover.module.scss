@@ -17,7 +17,7 @@
   scale: 1;
   transition:
     opacity var(--duration-fast) var(--ease-out),
-    scale var(--duration-slow) var(--ease-spring),
+    scale var(--duration-slow) var(--ease-out),
     overlay var(--duration-base) allow-discrete,
     display var(--duration-base) allow-discrete;
 

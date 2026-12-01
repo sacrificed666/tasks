@@ -3,10 +3,8 @@ import { useId, type ReactNode } from "react";
 import { useAppDispatch, useAppSelector } from "@/app/hooks";
 import { selectOverlayKind } from "@/features/lists/model/selectors";
 import { overlayClosed } from "@/features/lists/model/viewSlice";
-import { LOCALE_INFO, LOCALES } from "@/shared/i18n/locales";
 import { useI18n } from "@/shared/i18n/useI18n";
 import Dialog from "@/shared/ui/Dialog/Dialog";
-import Flag from "@/shared/ui/Flag/Flag";
 import Icon from "@/shared/ui/Icon/Icon";
 import type { IconName } from "@/shared/ui/Icon/icons";
 import IconButton from "@/shared/ui/IconButton/IconButton";
@@ -24,6 +22,7 @@ import {
 } from "../../model/settingsSlice";
 import { ACCENTS, APPEARANCES, BACKDROPS, GLASS_STYLES } from "../../model/theme";
 import { changeLocale } from "../../model/thunks";
+import LanguagePicker from "../LanguagePicker/LanguagePicker";
 
 import styles from "./SettingsDialog.module.scss";
 
@@ -60,11 +59,36 @@ const Section = ({ icon, title, children }: SectionProps) => {
   );
 };
 
+interface RowProps {
+  label: string;
+  hint?: string;
+  // The hint's id, which the control points to as its description
+  hintId?: string;
+  children: ReactNode;
+}
+
+// One setting a row: its name and hint on the left, its control on the right
+const Row = ({ label, hint, hintId, children }: RowProps) => (
+  <div className={styles.setting}>
+    <div className={styles.settingText}>
+      <p className={styles.settingName}>{label}</p>
+      {hint ? (
+        <p id={hintId} className={styles.settingHint}>
+          {hint}
+        </p>
+      ) : null}
+    </div>
+    <div className={styles.settingControl}>{children}</div>
+  </div>
+);
+
 // Theme with accent, background and glass, then effects and language
 const SettingsContent = () => {
   const dispatch = useAppDispatch();
   const { t } = useI18n();
   const { appearance, accent, backdrop, glass, locale, effects } = useAppSelector(selectSettings);
+  const glassHint = useId();
+  const effectsHint = useId();
 
   return (
     <div className={styles.content}>
@@ -113,55 +137,42 @@ const SettingsContent = () => {
           </div>
         </fieldset>
 
-        <SegmentedControl
-          label={t("settings.glass")}
-          name="glass"
-          value={glass}
-          options={GLASS_STYLES.map((value) => ({ value, label: t(`glass.${value}`) }))}
-          onChange={(next) => dispatch(glassChanged(next))}
-          description={t("settings.glassHint")}
-        />
+        <Row label={t("settings.glass")} hint={t("settings.glassHint")} hintId={glassHint}>
+          <SegmentedControl
+            label={t("settings.glass")}
+            hideLabel
+            describedBy={glassHint}
+            name="glass"
+            value={glass}
+            options={GLASS_STYLES.map((value) => ({ value, label: t(`glass.${value}`) }))}
+            onChange={(next) => dispatch(glassChanged(next))}
+          />
+        </Row>
       </Section>
 
-      <Section icon="bolt" title={t("settings.effects")}>
-        <SegmentedControl
+      <Section icon="bolt" title={t("settings.general")}>
+        <Row
           label={t("settings.effects")}
-          hideLabel
-          name="effects"
-          value={effects}
-          options={EFFECTS.map((value) => ({ value, label: t(`settings.effects.${value}`) }))}
-          onChange={(next) => dispatch(effectsChanged(next))}
-          description={
+          hintId={effectsHint}
+          hint={
             effects === "auto"
               ? t("settings.effects.device", { mode: t(`settings.effects.${resolveEffects(effects)}`) })
-              : undefined
+              : t("settings.effects.hint")
           }
-        />
-      </Section>
-
-      <Section icon="globe" title={t("settings.language")}>
-        <fieldset className={styles.group}>
-          <legend className="visually-hidden">{t("settings.language")}</legend>
-          <div className={styles.languages}>
-            {LOCALES.map((code) => (
-              <label key={code} className={styles.language}>
-                <input
-                  type="radio"
-                  name="locale"
-                  className="visually-hidden"
-                  value={code}
-                  checked={code === locale}
-                  onChange={() => void dispatch(changeLocale(code))}
-                />
-                <Flag country={LOCALE_INFO[code].flag} />
-                <span className={styles.languageName} lang={code}>
-                  {LOCALE_INFO[code].name}
-                </span>
-                <Icon name="check" className={styles.languageCheck} />
-              </label>
-            ))}
-          </div>
-        </fieldset>
+        >
+          <SegmentedControl
+            label={t("settings.effects")}
+            hideLabel
+            describedBy={effectsHint}
+            name="effects"
+            value={effects}
+            options={EFFECTS.map((value) => ({ value, label: t(`settings.effects.${value}`) }))}
+            onChange={(next) => dispatch(effectsChanged(next))}
+          />
+        </Row>
+        <Row label={t("settings.language")}>
+          <LanguagePicker value={locale} onChange={(code) => void dispatch(changeLocale(code))} />
+        </Row>
       </Section>
     </div>
   );

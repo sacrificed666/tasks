@@ -22,6 +22,16 @@ describe("ListHeader", () => {
     expect(screen.getByRole("button", { name: /^Sort tasks/u })).toBeInTheDocument();
   });
 
+  it("shows one kind of task from the sort menu and names it on the trigger", async () => {
+    const { store, user } = renderWithStore(<ListHeader />, { preloadedState: makeState(tasks, "all") });
+    await user.click(screen.getByRole("button", { name: /^Sort tasks/u }));
+    await user.click(await screen.findByRole("button", { name: "With a due date" }));
+    expect(store.getState().view.show).toBe("dated");
+    expect(screen.getByRole("button", { name: "Sort tasks: Manual, showing: With a due date" })).toHaveTextContent(
+      "With a due date",
+    );
+  });
+
   it("leaves the progress out of upcoming and completed tasks", () => {
     renderWithStore(<ListHeader />, { preloadedState: makeState(tasks, "completed") });
     expect(screen.getByRole("heading", { level: 1, name: "Completed" })).toBeInTheDocument();

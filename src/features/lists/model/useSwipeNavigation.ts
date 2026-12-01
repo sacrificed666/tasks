@@ -61,7 +61,7 @@ export const useSwipeNavigation = (enabled: boolean, surfaceId: string) => {
     if (!surface || prefersReducedMotion()) return;
     // A reflow in between restarts the slide when two swipes go the same way
     delete surface.dataset.pageEnter;
-    void surface.offsetWidth;
+    surface.getBoundingClientRect();
     surface.dataset.pageEnter = step > 0 ? "next" : "previous";
   });
 

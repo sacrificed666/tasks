@@ -22,6 +22,7 @@ import { useToday } from "@/shared/hooks/useToday";
 import { useI18n } from "@/shared/i18n/useI18n";
 import { isRedoKey, isUndoKey } from "@/shared/lib/keyboard";
 import { COMPACT_LAYOUT, WIDE_LAYOUT } from "@/shared/lib/media";
+import PressLight from "@/shared/ui/PressLight/PressLight";
 import Backdrop from "@/widgets/Backdrop/Backdrop";
 import Footer from "@/widgets/Footer/Footer";
 import Inspector from "@/widgets/Inspector/Inspector";
@@ -73,6 +74,7 @@ const App = () => {
         {t("app.skip")}
       </a>
       <Backdrop />
+      <PressLight />
       <div className={styles.titlebar} aria-hidden="true" />
       <TaskDnd>
         <div className={styles.body}>

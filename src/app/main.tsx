@@ -59,4 +59,11 @@ if (intent?.compose) {
   root.render(app);
 }
 
+// Theme changes fade from the frame after the first one
+requestAnimationFrame(() => {
+  requestAnimationFrame(() => {
+    document.documentElement.dataset.settled = "";
+  });
+});
+
 startPwa(store);

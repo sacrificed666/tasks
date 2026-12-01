@@ -60,7 +60,7 @@
   font-weight: 600;
   text-decoration: none;
   translate: 0 calc(-100% - 24px);
-  transition: translate var(--duration-base) var(--ease-spring);
+  transition: translate var(--duration-base) var(--ease-out);
 
   &:focus-visible {
     translate: 0;

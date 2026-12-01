@@ -81,7 +81,7 @@
   translate: 0 6px;
   transition:
     opacity var(--duration-base) var(--ease-out),
-    translate var(--duration-slow) var(--ease-spring);
+    translate var(--duration-slow) var(--ease-out);
 
   .toolbar[data-condensed] & {
     opacity: 1;

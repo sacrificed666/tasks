@@ -15,13 +15,12 @@
   @include pressable(1.05);
 
   @include hover {
-    background-color: var(--color-fill-strong);
+    background-color: var(--hover-fill);
     color: var(--color-text);
   }
 
   &[data-active] {
-    background-color: var(--color-accent-soft);
-    color: var(--color-accent-bright);
+    @include chosen;
   }
 
   &[aria-expanded="true"] {
@@ -59,7 +58,7 @@
   transition: background-color var(--duration-fast) var(--ease-out);
 
   @include hover {
-    background-color: var(--color-fill);
+    background-color: var(--hover-fill);
   }
 
   &:focus-visible {
