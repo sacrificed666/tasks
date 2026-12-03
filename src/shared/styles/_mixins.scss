@@ -24,7 +24,7 @@ $breakpoints: (
 }
 
 // Liquid glass: tint, blur, rim, sheen and the light under the pointer
-@mixin glass($radius: var(--radius-lg), $tint: var(--glass-tint), $blur: var(--glass-blur), $content: false) {
+@mixin glass($radius: var(--radius-lg), $tint: var(--glass-tint), $blur: var(--glass-blur)) {
   position: relative;
   isolation: isolate;
   border-radius: $radius;
@@ -62,21 +62,8 @@ $breakpoints: (
     transition: --rim-tone var(--duration-base) var(--ease-out);
   }
 
-  // The sheen and the accent's light in the top corner
+  // The light under the pointer, the sheen and the accent's light in the top corner
   &::after {
-    background:
-      radial-gradient(70% 90% at 100% 0%, color-mix(in srgb, var(--color-accent) 14%, transparent), transparent 68%),
-      var(--glass-sheen);
-  }
-
-  @media (hover: hover) and (pointer: fine) {
-    &:hover {
-      --rim-tone: 1;
-    }
-  }
-
-  // Full effects add a light that follows the pointer
-  :root[data-effects="full"] &::after {
     background:
       radial-gradient(
         160px circle at var(--light-x) var(--light-y),
@@ -88,18 +75,9 @@ $breakpoints: (
     transition: --light-strength var(--duration-slow) var(--ease-out);
   }
 
-  // Reduced effects: flat glass without blur, masked rims or sheen
-  :root[data-effects="reduced"] & {
-    @if $content {
-      background-color: var(--glass-tint-content);
-    }
-
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-
-    &::before,
-    &::after {
-      display: none;
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      --rim-tone: 1;
     }
   }
 
@@ -135,16 +113,6 @@ $breakpoints: (
     z-index: -1;
     background: var(--glass-sheen);
     pointer-events: none;
-  }
-
-  // Reduced effects drop the blur
-  :root[data-effects="reduced"] & {
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-
-    &::before {
-      display: none;
-    }
   }
 
   // Plain borders in forced colours mode

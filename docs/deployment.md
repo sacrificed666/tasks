@@ -146,7 +146,7 @@ make status                  # which environments are running
 Every release also publishes the production image to GitHub Packages, for amd64 and arm64, with build provenance and an SBOM:
 
 ```bash
-docker run --rm --read-only --tmpfs /tmp --publish 8080:8080 ghcr.io/sacrificed666/tasks:1.1.0
+docker run --rm --read-only --tmpfs /tmp --publish 8080:8080 ghcr.io/sacrificed666/tasks:1.1.1
 ```
 
 The image is the `runtime` stage with `APP_ENV=production`; run it with the hardening of `docker/production.yaml` or behind your own proxy.

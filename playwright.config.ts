@@ -3,11 +3,8 @@ import { existsSync } from "node:fs";
 import { defineConfig, devices } from "@playwright/test";
 
 const CI = Boolean(process.env.CI);
-// Safari on Linux, which gets the effects of every system but Apple's
-const LINUX_SAFARI =
-  "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Safari/605.1.15";
-// Linux WebKit paints without a GPU, so it gets the effects of Linux Safari
-const WEBKIT = process.platform === "linux" ? { userAgent: LINUX_SAFARI } : {};
+// Linux WebKit paints without a GPU, so its sky holds still
+const WEBKIT = process.platform === "linux" ? { contextOptions: { reducedMotion: "reduce" as const } } : {};
 // Screenshots are compared on the Linux runners of CI only, see docs/testing.md
 const VISUAL = CI || Boolean(process.env.VISUAL);
 const SCREENSHOTS = "e2e/__screenshots__";

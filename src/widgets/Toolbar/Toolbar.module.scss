@@ -25,19 +25,15 @@
       transparent 100%
     );
     opacity: 0;
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    mask-image: linear-gradient(to bottom, #000 55%, transparent);
     pointer-events: none;
     transition: opacity var(--duration-base) var(--ease-out);
   }
 
   &[data-condensed]::before {
     opacity: 1;
-  }
-
-  // Full effects blur the content scrolling under the bar
-  :root[data-effects="full"] &::before {
-    -webkit-backdrop-filter: blur(12px);
-    backdrop-filter: blur(12px);
-    mask-image: linear-gradient(to bottom, #000 55%, transparent);
   }
 
   // The bar drags the window of the installed app

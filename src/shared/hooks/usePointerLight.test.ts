@@ -3,7 +3,6 @@ import { afterEach, describe, expect, it } from "vitest";
 
 import { mockMediaQueries } from "@/test/render";
 
-import { setEffectsLevel } from "../lib/effects";
 import { usePointerLight } from "./usePointerLight";
 
 // A glass panel that catches the light, with a child under the pointer
@@ -25,14 +24,12 @@ const point = async (target: Element, clientX: number, clientY: number) => {
 };
 
 afterEach(() => {
-  setEffectsLevel("reduced");
   document.body.replaceChildren();
 });
 
 describe("usePointerLight", () => {
-  it("moves the light of the panel under a mouse with full effects", async () => {
+  it("moves the light of the panel under a mouse", async () => {
     mockMediaQueries(["(hover: hover) and (pointer: fine)"]);
-    setEffectsLevel("full");
     const { glass, child } = panel();
     const { unmount } = renderHook(() => usePointerLight());
     await point(child, 30, 12);
@@ -43,7 +40,7 @@ describe("usePointerLight", () => {
     expect(glass.style.getPropertyValue("--light-x")).toBe("30px");
   });
 
-  it("stays off with reduced effects", async () => {
+  it("stays off without a mouse", async () => {
     const { glass, child } = panel();
     renderHook(() => usePointerLight());
     await point(child, 30, 12);

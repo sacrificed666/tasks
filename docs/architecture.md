@@ -49,7 +49,7 @@ flowchart TB
 | 🔎 `search`        | None                                                                                                                                       | `TaskSearch`                                                                                                                                                                   |
 | 📊 `stats`         | The 7-day activity, streak and project progress selectors                                                                                  | `Overview`                                                                                                                                                                     |
 | ⌘ `commands`       | `useTaskCommands()` shared by both menus, `usePaletteCommands()` with every palette command, command ranking                               | `ActionsMenu`, `CommandPalette`                                                                                                                                                |
-| 🎨 `settings`      | Appearance, accent, background, glass, language and effects, `changeLocale()`, document sync                                               | `SettingsDialog`, `SettingsButton`                                                                                                                                             |
+| 🎨 `settings`      | Appearance, accent, background, glass and language, `changeLocale()`, document sync                                                        | `SettingsDialog`, `SettingsButton`                                                                                                                                             |
 | 🔔 `notifications` | Toast slice and message formatting                                                                                                         | `Toaster`, `OfflineBadge`                                                                                                                                                      |
 
 ## 🔀 Data flow
@@ -94,7 +94,6 @@ interface RootState {
     backdrop: Backdrop;
     glass: "clear" | "tinted";
     locale: Locale;
-    effects: "auto" | "full" | "reduced";
   };
   toast: { current: Toast | null };
   history: { past: HistoryEntry[]; future: HistoryEntry[] };
@@ -105,7 +104,7 @@ interface RootState {
 - 🧭 `view.list` is a `ViewId`: a smart list (`"all"`, `"today"`, …) or a project view `` `project:${id}` ``. `selectList()` falls back to `"all"` when the project no longer exists, so undoing a project's creation or deleting it in another tab never leaves an empty screen.
 - 🪟 `view.overlay` describes the one open modal surface: the palette, the settings, the phones' Lists sheet or the project dialog. `overlayClosed(kind)` only closes the overlay of that kind, so a late close event from one dialog can never close the next one.
 - 👁️ Only `list`, `sort` and `showCompleted` of the view are persisted.
-- 🎨 `settings` holds the colour scheme, accent, background, glass style, language and effects level.
+- 🎨 `settings` holds the colour scheme, accent, background, glass style and language.
 - 🔔 `toast` holds the current notification as a **message key with parameters**, so it is translated at render time and switches language together with the rest of the UI.
 - ↩️ `history` keeps up to 50 snapshots of the `tasks` and `projects` slices for undo and redo.
 
@@ -226,7 +225,6 @@ Action names follow the Redux style guide and describe events in the past tense.
 |            | `backdropChanged`            | Selects one of six backgrounds                                                                |
 |            | `glassChanged`               | Selects clear or tinted glass                                                                 |
 |            | `localeChanged`              | Selects one of ten languages                                                                  |
-|            | `effectsChanged`             | Selects Auto, Full or Reduced effects                                                         |
 | `toast`    | `toastShown`                 | Shows a notification with a tone and an optional action                                       |
 |            | `toastDismissed`             | Hides the notification if its id still matches                                                |
 | `history`  | `undone` / `redone`          | Steps back or forward through the snapshots                                                   |
@@ -324,17 +322,17 @@ flowchart LR
 
 `app/persistence.ts` is wired up once in `main.tsx`, which keeps the store itself free of browser APIs and easy to test.
 
-| Key                 | Content                                                                                                 |
-| ------------------- | ------------------------------------------------------------------------------------------------------- |
-| `tasks/data`        | `{ "tasks": Task[], "projects": Project[] }`                                                            |
-| `tasks/preferences` | `{ "list", "sort", "showCompleted", "appearance", "accent", "backdrop", "glass", "locale", "effects" }` |
+| Key                 | Content                                                                                      |
+| ------------------- | -------------------------------------------------------------------------------------------- |
+| `tasks/data`        | `{ "tasks": Task[], "projects": Project[] }`                                                 |
+| `tasks/preferences` | `{ "list", "sort", "showCompleted", "appearance", "accent", "backdrop", "glass", "locale" }` |
 
 - 📂 **Loading**: `loadPersistedState()` reads both keys and falls back to safe defaults when data is missing or corrupted. A saved project view whose project is gone opens **All tasks**, and the language is detected from `navigator.languages` on the first launch.
 - 🛡️ **Validation**: everything read from storage, other tabs or imported files goes through `parseData()`, which runs `parseTasks()` and `parseProjects()`. They accept only the current format, drop invalid entries, dates, colours and links, replace unsafe or duplicate ids and normalize timestamps.
 - 💾 **Saving**: a store subscriber writes the data document only when the `tasks` or `projects` slice changed, and the preferences only when their serialized form changed.
 - 🔄 **Cross-tab sync**: a `storage` event from another tab dispatches `dataReplaced`. Because identical values are never rewritten, tabs do not ping-pong updates.
 - 📌 **Persistent storage**: the first change in a session that leaves any tasks or projects calls `requestPersistence()` from `shared/lib/storage.ts`. It asks `navigator.storage.persist()` unless the data is already persistent, so the browser keeps the tasks when the disk runs low. Chrome and Edge decide on their own, Firefox may ask the user, and a refusal changes nothing else.
-- 🎨 **Theme before paint**: `main.tsx` calls `applySettings()` before React renders; `useDocumentSync()` keeps `<html lang data-appearance data-accent data-backdrop data-glass data-effects>` and the two `theme-color` meta tags in sync afterwards. Before any script runs, the tags answer `prefers-color-scheme` with the light and the dark colour; an explicit appearance gives both the same colour.
+- 🎨 **Theme before paint**: `main.tsx` calls `applySettings()` before React renders; `useDocumentSync()` keeps `<html lang data-appearance data-accent data-backdrop data-glass>` and the two `theme-color` meta tags in sync afterwards. Before any script runs, the tags answer `prefers-color-scheme` with the light and the dark colour; an explicit appearance gives both the same colour.
 - 🚫 **Unavailable storage**: private modes or blocked storage simply disable persistence; the app keeps working in memory.
 - ⚠️ **Failed saves**: when the browser refuses a write of the data, because its storage is full or was blocked during the session, an error toast offers **Export** and stays until it is used or closed. It follows the toast of the action that caused the change, so that toast cannot hide it, and appears once, then again only after a later save succeeded and failed anew.
 - ⏱️ **Pending completions**: a completed row waits 420 ms before it leaves the list so the check animation can play. If the page is hidden or closed, or the row disappears because another list opened, the pending completion is saved right away, so nothing is lost.
@@ -411,10 +409,6 @@ sequenceDiagram
 - 🎯 **Targets**: `useDropTarget(view, label)` registers smart lists and projects as droppables with ids like `drop:today` and `drop:project:work`; `dropTask()` turns a drop into a schedule, star, completion or project change.
 - 🪞 **Overlay**: a `DragOverlay` shows a glass copy of the task aligned with the handle, while the original row stays in place as a faded placeholder.
 - 🔊 **Announcements** describe picking up, moving over a row or a list, dropping and cancelling.
-
-## ⚡ Effects level
-
-`applySettings()` resolves the **Effects** setting (`auto` becomes `full` on Apple devices and `reduced` elsewhere), writes it to `<html data-effects>` and hands it to a tiny external store in `shared/lib/effects.ts`. Styles key the aurora animation, blend modes, grain and pointer light off the attribute; `useRefraction()` and `usePointerLight()` read the store with `useSyncExternalStore`, so switching levels attaches or removes refraction without a reload. The trade-offs are described in [Design system](./design.md#-effects-and-performance).
 
 ## 🏎️ Rendering performance
 

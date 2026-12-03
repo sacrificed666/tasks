@@ -1,4 +1,4 @@
 import type { RootState } from "@/app/store";
 
-// Theme, language and effects
+// Theme and language
 export const selectSettings = (state: RootState) => state.settings;

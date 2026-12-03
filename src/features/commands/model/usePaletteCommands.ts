@@ -9,12 +9,10 @@ import { detailsOpened, listChanged, overlayOpened, queryChanged, sortChanged } 
 import { splitProjectName, type Project } from "@/features/projects/model/project";
 import { selectProjects } from "@/features/projects/model/selectors";
 import { selectSettings } from "@/features/settings/model/selectors";
-import { EFFECTS, resolveEffects } from "@/features/settings/model/settings";
 import {
   accentChanged,
   appearanceChanged,
   backdropChanged,
-  effectsChanged,
   glassChanged,
 } from "@/features/settings/model/settingsSlice";
 import { ACCENTS, APPEARANCES, BACKDROPS, GLASS_STYLES } from "@/features/settings/model/theme";
@@ -193,15 +191,6 @@ export const usePaletteCommands = (query: string) => {
       icon: "sliders",
       run: () => dispatch(overlayOpened({ kind: "settings" })),
     },
-    ...EFFECTS.map((effects): PaletteCommand => ({
-      id: `effects-${effects}`,
-      group: "appearance",
-      label: t("palette.effects", { mode: t(`settings.effects.${effects}`) }),
-      keywords: `performance ${resolveEffects(effects)}`,
-      icon: "bolt",
-      current: effects === settings.effects,
-      run: () => dispatch(effectsChanged(effects)),
-    })),
     ...LOCALES.map((code): PaletteCommand => ({
       id: `locale-${code}`,
       group: "language",
